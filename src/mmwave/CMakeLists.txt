@@ -158,5 +158,6 @@ build_lib(
     ${libinternet}
     ${liblte}
     ${libpropagation}
+    ${libenergy}
   TEST_SOURCES ${test_sources}
 )

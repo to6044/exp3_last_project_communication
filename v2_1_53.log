@@ -1,0 +1,1229 @@
+nohup: ignoring input
+[SimTime] Transient=0.24s, Epochs=500 x 1s, Total=501.245s
+rlcAmEnabled 1 bufferSize 20 interPacketInterval 20 x2Latency 500 mmeLatency 10000 mobileSpeed 2
+[Random] Topology seed: 12345 (fixed topology/channel)
+[Random] EXP3 seed: 53 (varied learning paths)
+Created output directory: ./results/20251205_031328/
+Lte uplink 0
+1 Point X: 97	Y: 834
+2 Point X: 766	Y: 585
+3 Point X: 334	Y: 196
+4 Point X: 307	Y: 630
+5 Point X: 531	Y: 710
+6 Point X: 150	Y: 433
+7 Point X: 692	Y: 212
+8 Point X: 523	Y: 330
+9 Point X: 720	Y: 819
+10 Point X: 378	Y: 846
+Number of Attempts Made	124
+mmWave Base Station node ID = 0 cell ID = 2
+mmWave Base Station node ID = 1 cell ID = 3
+mmWave Base Station node ID = 2 cell ID = 4
+mmWave Base Station node ID = 3 cell ID = 5
+mmWave Base Station node ID = 4 cell ID = 6
+mmWave Base Station node ID = 5 cell ID = 7
+mmWave Base Station node ID = 6 cell ID = 8
+mmWave Base Station node ID = 7 cell ID = 9
+mmWave Base Station node ID = 8 cell ID = 10
+mmWave Base Station node ID = 9 cell ID = 11
+IMSI of UE node id = 0 IMSI = 1
+IMSI of UE node id = 1 IMSI = 2
+IMSI of UE node id = 2 IMSI = 3
+IMSI of UE node id = 3 IMSI = 4
+IMSI of UE node id = 4 IMSI = 5
+IMSI of UE node id = 5 IMSI = 6
+IMSI of UE node id = 6 IMSI = 7
+IMSI of UE node id = 7 IMSI = 8
+IMSI of UE node id = 8 IMSI = 9
+IMSI of UE node id = 9 IMSI = 10
+
+========== Initializing EXP3 Epoch Controller ==========
+BS PHY pointers initialized for 10 BSs
+[EXP3] Built 45 arms (C(10,2))
+[EXP3] Each arm turns off 2 BSs out of 10 total
+[EXP3] First 10 arm patterns:
+  Arm 0: 0011111111 (BS OFF: 0,1)
+  Arm 1: 0101111111 (BS OFF: 0,2)
+  Arm 2: 0110111111 (BS OFF: 0,3)
+  Arm 3: 0111011111 (BS OFF: 0,4)
+  Arm 4: 0111101111 (BS OFF: 0,5)
+  Arm 5: 0111110111 (BS OFF: 0,6)
+  Arm 6: 0111111011 (BS OFF: 0,7)
+  Arm 7: 0111111101 (BS OFF: 0,8)
+  Arm 8: 0111111110 (BS OFF: 0,9)
+  Arm 9: 1001111111 (BS OFF: 1,2)
+  ... (35 more arms)
+[EXP3] Initialized with 45 arms (Standard EXP3)
+  gamma (γ) = 0.1 (exploration parameter)
+  eta (η) = γ/K = 0.1/45 = 0.00222222 (learning rate)
+  Initial weights: w_i = 1.0 for all arms
+First epoch scheduled at t=0.245s (offset=5ms)
+Epoch duration: 1s
+================================================
+
+transientDuration 0.24 simTime 501.245
+* 0.0212143 /NodeList/14/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi1
+* 0.0212143 /NodeList/16/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi3
+* 0.0212143 /NodeList/17/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi4
+* 0.0212143 /NodeList/19/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi6
+* 0.0212143 /NodeList/20/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi7
+* 0.0212143 /NodeList/21/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi8
+* 0.0212143 /NodeList/22/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi9
+* 0.0212143 /NodeList/23/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi10
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 1 RNTI 5
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 3 RNTI 3
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 4 RNTI 7
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 6 RNTI 4
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 7 RNTI 6
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 8 RNTI 1
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 9 RNTI 2
+0.0217143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 10 RNTI 8
+* 0.0262143 /NodeList/15/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi2
+* 0.0262143 /NodeList/18/DeviceList/0/LteUeRrc/ConnectionEstablished 1 UE with imsi5
+0.0267143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 2 RNTI 9
+0.0267143 /NodeList/13/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 1: successful connection of UE with IMSI 5 RNTI 10
+0.0447679 /NodeList/4/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 3: successful connection of UE with IMSI 9 RNTI 1
+0.0447679 /NodeList/4/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 3: successful connection of UE with IMSI 10 RNTI 2
+0.0447679 /NodeList/5/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 4: successful connection of UE with IMSI 2 RNTI 1
+0.0447679 /NodeList/6/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 5: successful connection of UE with IMSI 3 RNTI 1
+0.0447679 /NodeList/6/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 5: successful connection of UE with IMSI 6 RNTI 3
+0.0447679 /NodeList/6/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 5: successful connection of UE with IMSI 5 RNTI 2
+0.0447679 /NodeList/10/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 9: successful connection of UE with IMSI 1 RNTI 1
+0.0447679 /NodeList/10/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 9: successful connection of UE with IMSI 4 RNTI 2
+0.0447679 /NodeList/10/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 9: successful connection of UE with IMSI 8 RNTI 3
+0.1044 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 10 RNTI 2 to CellId 8
+DoNotifyRandomAccessSuccessful at time 0.105518
+0.106018 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 10 RNTI 1
+0.184768 /NodeList/9/DeviceList/0/LteEnbRrc/ConnectionEstablished eNB CellId 8: successful connection of UE with IMSI 7 RNTI 2
+0.2052 /NodeList/10/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 9: start handover of UE with IMSI 1 RNTI 1 to CellId 7
+0.2052 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 7 RNTI 2 to CellId 9
+DoNotifyRandomAccessSuccessful at time 0.206268
+DoNotifyRandomAccessSuccessful at time 0.206268
+0.206768 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 7: completed handover of UE with IMSI 1 RNTI 1
+0.206768 /NodeList/10/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 9: completed handover of UE with IMSI 7 RNTI 4
+0.2388 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 10 RNTI 1 to CellId 3
+DoNotifyRandomAccessSuccessful at time 0.240018
+0.240518 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 10 RNTI 3
+
+========== [EXP3 Epoch 0] t=0.245s ==========
+[State] Current BS pattern (Arm 0): 1111111111 (Active BSs: 10/10)
+[EXP3] First epoch - skipping reward calculation
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 43 (prob=0.0222222, random=0.971503)
+[NewArm] Selected Arm 43: 1111111010 (OFF: 7,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=0.245s
+  BS[7]: ACTIVE -> SLEEP
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 0 -> 1, Next epoch at t=1.245s
+========================================
+
+0.273 /NodeList/10/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 9: start handover of UE with IMSI 8 RNTI 3 to CellId 7
+DoNotifyRandomAccessSuccessful at time 0.274268
+0.274768 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 7: completed handover of UE with IMSI 8 RNTI 2
+0.3908 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 10 RNTI 3 to CellId 4
+DoNotifyRandomAccessSuccessful at time 0.392018
+0.392518 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 10 RNTI 2
+0.4052 /NodeList/10/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 9: start handover of UE with IMSI 7 RNTI 4 to CellId 8
+DoNotifyRandomAccessSuccessful at time 0.406268
+0.406768 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 7 RNTI 3
+0.5044 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 7 RNTI 3 to CellId 9
+0.5646 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 1 to CellId 8
+DoNotifyRandomAccessSuccessful at time 0.565768
+0.566268 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 4
+0.7914 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 4 to CellId 5
+DoNotifyRandomAccessSuccessful at time 0.792518
+0.793018 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 4
+0.8292 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 7: start handover of UE with IMSI 8 RNTI 2 to CellId 4
+DoNotifyRandomAccessSuccessful at time 0.830268
+0.830768 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 8 RNTI 3
+0.9624 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 5 RNTI 2 to CellId 9
+1.1812 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 10 RNTI 2 to CellId 3
+DoNotifyRandomAccessSuccessful at time 1.18227
+1.18277 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 10 RNTI 4
+1.203 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 8 RNTI 3 to CellId 7
+DoNotifyRandomAccessSuccessful at time 1.20427
+1.20477 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 7: completed handover of UE with IMSI 8 RNTI 3
+1.2052 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 2 RNTI 1 to CellId 6
+DoNotifyRandomAccessSuccessful at time 1.20627
+1.20677 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 6: completed handover of UE with IMSI 2 RNTI 1
+
+========== [EXP3 Epoch 1] t=1.245s ==========
+[State] Current BS pattern (Arm 43): 1111111010 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Insufficient history (epoch 1), using neutral reward=0.5
+[Reward] Throughput=1.02394e+06 bps, Energy=17194.9 J, Efficiency=59.5495 bps/J, Final reward=0.5
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 43: reward=0.5, prob=0.0222222, est_reward=22.5, eta=0.00222222, new_weight=1.05127
+[Weights] Min=1, Max=1.05127, Avg=1.00114, Ratio=1.05127
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 13 (prob=0.0221995, random=0.308457)
+[NewArm] Selected Arm 13: 1011110111 (OFF: 1,6)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=1.245s
+  BS[1]: ACTIVE -> SLEEP
+  BS[6]: ACTIVE -> SLEEP
+  BS[7]: SLEEP -> ACTIVE
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 1 -> 2, Next epoch at t=2.245s
+========================================
+
+1.306 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 6: start handover of UE with IMSI 2 RNTI 1 to CellId 4
+DoNotifyRandomAccessSuccessful at time 1.30727
+1.30777 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 2 RNTI 4
+1.4844 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 7: start handover of UE with IMSI 8 RNTI 3 to CellId 4
+DoNotifyRandomAccessSuccessful at time 1.48552
+1.48602 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 8 RNTI 5
+1.8836 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 10 RNTI 4 to CellId 10
+DoNotifyRandomAccessSuccessful at time 1.88477
+1.88527 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 10: completed handover of UE with IMSI 10 RNTI 1
+1.906 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 10: start handover of UE with IMSI 10 RNTI 1 to CellId 3
+2.1534 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 8 RNTI 5 to CellId 7
+DoNotifyRandomAccessSuccessful at time 2.15452
+2.15502 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 7: completed handover of UE with IMSI 8 RNTI 4
+
+========== [EXP3 Epoch 2] t=2.245s ==========
+[State] Current BS pattern (Arm 13): 1011110111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[59.5495, 79.8923], Efficiency=79.8923 bps/J, Normalized reward=1
+[Reward] Throughput=1.37693e+06 bps, Energy=17234.8 J, Efficiency=79.8923 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 13: reward=1, prob=0.0221995, est_reward=45.0461, eta=0.00222222, new_weight=1.10528
+[Weights] Min=1, Max=1.10528, Avg=1.00348, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 27 (prob=0.0221529, random=0.604837)
+[NewArm] Selected Arm 27: 1110111011 (OFF: 3,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=2.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[3]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+  BS[7]: ACTIVE -> SLEEP
+[Summary] Epoch 2 -> 3, Next epoch at t=3.245s
+========================================
+
+2.6068 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 7: start handover of UE with IMSI 8 RNTI 4 to CellId 4
+DoNotifyRandomAccessSuccessful at time 2.60802
+2.60852 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 8 RNTI 6
+2.6748 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 9 RNTI 1 to CellId 6
+DoNotifyRandomAccessSuccessful at time 2.67602
+2.67652 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 6: completed handover of UE with IMSI 9 RNTI 2
+2.7252 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 8 RNTI 6 to CellId 9
+2.916 /NodeList/10/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 9: start handover of UE with IMSI 4 RNTI 2 to CellId 5
+3.106 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 2 RNTI 4 to CellId 6
+DoNotifyRandomAccessSuccessful at time 3.10727
+3.10777 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 6: completed handover of UE with IMSI 2 RNTI 3
+3.2068 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 6: start handover of UE with IMSI 2 RNTI 3 to CellId 4
+DoNotifyRandomAccessSuccessful at time 3.20802
+3.20852 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 2 RNTI 7
+
+========== [EXP3 Epoch 3] t=3.245s ==========
+[State] Current BS pattern (Arm 27): 1110111011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[59.5495, 79.8923], Efficiency=78.5939 bps/J, Normalized reward=0.936172
+[Reward] Throughput=1.12762e+06 bps, Energy=14347.4 J, Efficiency=78.5939 bps/J, Final reward=0.936172
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 27: reward=0.936172, prob=0.0221529, est_reward=42.2596, eta=0.00222222, new_weight=1.09846
+[Weights] Min=1, Max=1.10528, Avg=1.00567, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 44 (prob=0.0221095, random=0.97983)
+[NewArm] Selected Arm 44: 1111111100 (OFF: 8,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=3.245s
+  BS[3]: SLEEP -> ACTIVE
+  BS[7]: SLEEP -> ACTIVE
+  BS[8]: ACTIVE -> SLEEP
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 3 -> 4, Next epoch at t=4.245s
+========================================
+
+3.3004 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 6: start handover of UE with IMSI 9 RNTI 2 to CellId 10
+DoNotifyRandomAccessSuccessful at time 3.30152
+3.30202 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 10: completed handover of UE with IMSI 9 RNTI 2
+3.4948 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 7: start handover of UE with IMSI 1 RNTI 1 to CellId 5
+DoNotifyRandomAccessSuccessful at time 3.49602
+DoNotifyRandomAccessSuccessful at time 3.49602
+3.49652 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 1 RNTI 6
+3.5922 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 10: start handover of UE with IMSI 9 RNTI 2 to CellId 3
+DoNotifyRandomAccessSuccessful at time 3.59327
+DoNotifyRandomAccessSuccessful at time 3.59327
+3.59377 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 9 RNTI 6
+3.7028 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 1 RNTI 6 to CellId 7
+DoNotifyRandomAccessSuccessful at time 3.70402
+3.70452 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 7: completed handover of UE with IMSI 1 RNTI 5
+3.7076 /NodeList/8/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 7: start handover of UE with IMSI 1 RNTI 5 to CellId 2
+DoNotifyRandomAccessSuccessful at time 3.70877
+3.70927 /NodeList/3/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 2: completed handover of UE with IMSI 1 RNTI 1
+3.8996 /NodeList/3/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 2: start handover of UE with IMSI 1 RNTI 1 to CellId 5
+DoNotifyRandomAccessSuccessful at time 3.90077
+3.90127 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 1 RNTI 7
+3.9092 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 1 RNTI 7 to CellId 2
+DoNotifyRandomAccessSuccessful at time 3.91027
+3.91077 /NodeList/3/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 2: completed handover of UE with IMSI 1 RNTI 2
+4.0594 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 2 RNTI 7 to CellId 6
+DoNotifyRandomAccessSuccessful at time 4.06052
+4.06102 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 6: completed handover of UE with IMSI 2 RNTI 4
+4.205 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 6: start handover of UE with IMSI 2 RNTI 4 to CellId 4
+DoNotifyRandomAccessSuccessful at time 4.20627
+4.20677 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 2 RNTI 8
+
+========== [EXP3 Epoch 4] t=4.245s ==========
+[State] Current BS pattern (Arm 44): 1111111100 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[49.5193, 79.8923], Efficiency=49.5193 bps/J, Normalized reward=0
+[Reward] Throughput=829584 bps, Energy=16752.7 J, Efficiency=49.5193 bps/J, Final reward=0
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 44: reward=0, prob=0.0221095, est_reward=0, eta=0.00222222, new_weight=1
+[Weights] Min=1, Max=1.10528, Avg=1.00567, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 24 (prob=0.0221095, random=0.538723)
+[NewArm] Selected Arm 24: 1110011111 (OFF: 3,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=4.245s
+  BS[3]: ACTIVE -> SLEEP
+  BS[4]: ACTIVE -> SLEEP
+  BS[8]: SLEEP -> ACTIVE
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 4 -> 5, Next epoch at t=5.245s
+========================================
+
+4.4004 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 9 RNTI 6 to CellId 11
+DoNotifyRandomAccessSuccessful at time 4.40152
+4.40202 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 11: completed handover of UE with IMSI 9 RNTI 1
+4.5748 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 11: start handover of UE with IMSI 9 RNTI 1 to CellId 10
+DoNotifyRandomAccessSuccessful at time 4.57602
+4.57652 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 10: completed handover of UE with IMSI 9 RNTI 3
+4.6084 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 10: start handover of UE with IMSI 9 RNTI 3 to CellId 3
+DoNotifyRandomAccessSuccessful at time 4.60952
+4.61002 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 9 RNTI 7
+4.6196 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 9 RNTI 7 to CellId 11
+DoNotifyRandomAccessSuccessful at time 4.62077
+4.62127 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 11: completed handover of UE with IMSI 9 RNTI 2
+5.0068 /NodeList/3/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 2: start handover of UE with IMSI 1 RNTI 2 to CellId 5
+
+========== [EXP3 Epoch 5] t=5.245s ==========
+[State] Current BS pattern (Arm 24): 1110011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[49.5193, 79.8923], Efficiency=52.909 bps/J, Normalized reward=0.111602
+[Reward] Throughput=857600 bps, Energy=16208.9 J, Efficiency=52.909 bps/J, Final reward=0.111602
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 24: reward=0.111602, prob=0.0221095, est_reward=5.0477, eta=0.00222222, new_weight=1.01128
+[Weights] Min=1, Max=1.10528, Avg=1.00592, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 23 (prob=0.0221046, random=0.529068)
+[NewArm] Selected Arm 23: 1101111110 (OFF: 2,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=5.245s
+  BS[2]: ACTIVE -> SLEEP
+  BS[3]: SLEEP -> ACTIVE
+  BS[4]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 5 -> 6, Next epoch at t=6.245s
+========================================
+
+5.5972 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 11: start handover of UE with IMSI 9 RNTI 2 to CellId 10
+DoNotifyRandomAccessSuccessful at time 5.59827
+5.59877 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 10: completed handover of UE with IMSI 9 RNTI 4
+5.61 /NodeList/11/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 10: start handover of UE with IMSI 9 RNTI 4 to CellId 3
+DoNotifyRandomAccessSuccessful at time 5.61127
+5.61177 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 9 RNTI 8
+5.7172 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 9 RNTI 8 to CellId 11
+DoNotifyRandomAccessSuccessful at time 5.71827
+5.71877 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 11: completed handover of UE with IMSI 9 RNTI 3
+5.7588 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 4 to CellId 11
+DoNotifyRandomAccessSuccessful at time 5.76002
+5.76052 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 11: completed handover of UE with IMSI 3 RNTI 4
+5.7636 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 11: start handover of UE with IMSI 9 RNTI 3 to CellId 8
+DoNotifyRandomAccessSuccessful at time 5.76477
+5.76527 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 9 RNTI 5
+5.786 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 9 RNTI 5 to CellId 3
+DoNotifyRandomAccessSuccessful at time 5.78727
+5.78777 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 9 RNTI 9
+5.7956 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 9 RNTI 9 to CellId 8
+DoNotifyRandomAccessSuccessful at time 5.79677
+5.79727 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 9 RNTI 6
+5.81 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 9 RNTI 6 to CellId 11
+5.8604 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 11: start handover of UE with IMSI 3 RNTI 4 to CellId 5
+DoNotifyRandomAccessSuccessful at time 5.86152
+DoNotifyRandomAccessSuccessful at time 5.86152
+5.86202 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 9
+6.1882 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 9 to CellId 8
+DoNotifyRandomAccessSuccessful at time 6.18927
+6.18977 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 7
+
+========== [EXP3 Epoch 6] t=6.245s ==========
+[State] Current BS pattern (Arm 23): 1101111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[49.5193, 79.8923], Efficiency=69.5176 bps/J, Normalized reward=0.658421
+[Reward] Throughput=964560 bps, Energy=13875.1 J, Efficiency=69.5176 bps/J, Final reward=0.658421
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 23: reward=0.658421, prob=0.0221046, est_reward=29.7866, eta=0.00222222, new_weight=1.06843
+[Weights] Min=1, Max=1.10528, Avg=1.00744, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 37 (prob=0.0220746, random=0.832322)
+[NewArm] Selected Arm 37: 1111101101 (OFF: 5,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=6.245s
+  BS[2]: SLEEP -> ACTIVE
+  BS[5]: ACTIVE -> SLEEP
+  BS[8]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 6 -> 7, Next epoch at t=7.245s
+========================================
+
+6.4554 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 7 to CellId 5
+DoNotifyRandomAccessSuccessful at time 6.45652
+6.45702 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 10
+6.4794 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 2 RNTI 8 to CellId 3
+DoNotifyRandomAccessSuccessful at time 6.48052
+6.48102 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 3: completed handover of UE with IMSI 2 RNTI 10
+6.6628 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 10 to CellId 8
+DoNotifyRandomAccessSuccessful at time 6.66402
+6.66452 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 8
+6.6908 /NodeList/4/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 3: start handover of UE with IMSI 2 RNTI 10 to CellId 4
+DoNotifyRandomAccessSuccessful at time 6.69202
+6.69252 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 4: completed handover of UE with IMSI 2 RNTI 9
+6.924 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 8 to CellId 5
+DoNotifyRandomAccessSuccessful at time 6.92527
+6.92577 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 11
+
+========== [EXP3 Epoch 7] t=7.245s ==========
+[State] Current BS pattern (Arm 37): 1111101101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 79.8923], Efficiency=46.6311 bps/J, Normalized reward=0
+[Reward] Throughput=823320 bps, Energy=17656 J, Efficiency=46.6311 bps/J, Final reward=0
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 37: reward=0, prob=0.0220746, est_reward=0, eta=0.00222222, new_weight=1
+[Weights] Min=1, Max=1.10528, Avg=1.00744, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 3 (prob=0.0220746, random=0.0741102)
+[NewArm] Selected Arm 3: 0111011111 (OFF: 0,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=7.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[4]: ACTIVE -> SLEEP
+  BS[5]: SLEEP -> ACTIVE
+  BS[8]: SLEEP -> ACTIVE
+[Summary] Epoch 7 -> 8, Next epoch at t=8.245s
+========================================
+
+7.6876 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 11 to CellId 8
+DoNotifyRandomAccessSuccessful at time 7.68877
+7.68927 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 9
+7.9124 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 9 to CellId 5
+DoNotifyRandomAccessSuccessful at time 7.91352
+7.91402 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 12
+
+========== [EXP3 Epoch 8] t=8.245s ==========
+[State] Current BS pattern (Arm 3): 0111011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 79.8923], Efficiency=57.9088 bps/J, Normalized reward=0.339064
+[Reward] Throughput=1.00683e+06 bps, Energy=17386.5 J, Efficiency=57.9088 bps/J, Final reward=0.339064
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 3: reward=0.339064, prob=0.0220746, est_reward=15.36, eta=0.00222222, new_weight=1.03472
+[Weights] Min=1, Max=1.10528, Avg=1.00821, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 18 (prob=0.0220594, random=0.408004)
+[NewArm] Selected Arm 18: 1101011111 (OFF: 2,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=8.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[2]: ACTIVE -> SLEEP
+[Summary] Epoch 8 -> 9, Next epoch at t=9.245s
+========================================
+
+8.5314 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 12 to CellId 6
+DoNotifyRandomAccessSuccessful at time 8.53252
+8.53302 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 6: completed handover of UE with IMSI 3 RNTI 5
+
+========== [EXP3 Epoch 9] t=9.245s ==========
+[State] Current BS pattern (Arm 18): 1101011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 79.8923], Efficiency=65.829 bps/J, Normalized reward=0.577184
+[Reward] Throughput=964584 bps, Energy=14652.9 J, Efficiency=65.829 bps/J, Final reward=0.577184
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 18: reward=0.577184, prob=0.0220594, est_reward=26.1651, eta=0.00222222, new_weight=1.05987
+[Weights] Min=1, Max=1.10528, Avg=1.00954, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 24 (prob=0.0222567, random=0.542639)
+[NewArm] Selected Arm 24: 1110011111 (OFF: 3,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=9.245s
+  BS[2]: SLEEP -> ACTIVE
+  BS[3]: ACTIVE -> SLEEP
+[Summary] Epoch 9 -> 10, Next epoch at t=10.245s
+========================================
+
+9.388 /NodeList/7/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 6: start handover of UE with IMSI 3 RNTI 5 to CellId 8
+DoNotifyRandomAccessSuccessful at time 9.38927
+9.38977 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 10
+9.7042 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 10 to CellId 5
+DoNotifyRandomAccessSuccessful at time 9.70527
+9.70577 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 13
+
+========== [EXP3 Epoch 10] t=10.245s ==========
+[State] Current BS pattern (Arm 24): 1110011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 79.8923], Efficiency=74.3551 bps/J, Normalized reward=0.833522
+[Reward] Throughput=1.1365e+06 bps, Energy=15284.7 J, Efficiency=74.3551 bps/J, Final reward=0.833522
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 24: reward=0.833522, prob=0.0222567, est_reward=37.4504, eta=0.00222222, new_weight=1.09904
+[Weights] Min=1, Max=1.10528, Avg=1.01149, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 18 (prob=0.0231788, random=0.398954)
+[NewArm] Selected Arm 18: 1101011111 (OFF: 2,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=10.245s
+  BS[2]: ACTIVE -> SLEEP
+  BS[3]: SLEEP -> ACTIVE
+[Summary] Epoch 10 -> 11, Next epoch at t=11.245s
+========================================
+
+10.6606 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 13 to CellId 11
+DoNotifyRandomAccessSuccessful at time 10.6618
+DoNotifyRandomAccessSuccessful at time 10.6618
+10.6623 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 11: completed handover of UE with IMSI 3 RNTI 6
+
+========== [EXP3 Epoch 11] t=11.245s ==========
+[State] Current BS pattern (Arm 18): 1101011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 79.8923], Efficiency=58.3584 bps/J, Normalized reward=0.35258
+[Reward] Throughput=928176 bps, Energy=15904.8 J, Efficiency=58.3584 bps/J, Final reward=0.35258
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 18: reward=0.35258, prob=0.0231788, est_reward=15.2113, eta=0.00222222, new_weight=1.09631
+[Weights] Min=1, Max=1.10528, Avg=1.0123, Ratio=1.10528
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 14 (prob=0.0219792, random=0.313134)
+[NewArm] Selected Arm 14: 1011111011 (OFF: 1,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=11.245s
+  BS[1]: ACTIVE -> SLEEP
+  BS[2]: SLEEP -> ACTIVE
+  BS[4]: SLEEP -> ACTIVE
+  BS[7]: ACTIVE -> SLEEP
+[Summary] Epoch 11 -> 12, Next epoch at t=12.245s
+========================================
+
+11.4452 /NodeList/12/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 11: start handover of UE with IMSI 3 RNTI 6 to CellId 5
+DoNotifyRandomAccessSuccessful at time 11.4463
+11.4468 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 14
+11.5906 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 14 to CellId 8
+DoNotifyRandomAccessSuccessful at time 11.5918
+11.5923 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 11
+11.8414 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 11 to CellId 5
+DoNotifyRandomAccessSuccessful at time 11.8425
+11.843 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 15
+12.108 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 15 to CellId 8
+DoNotifyRandomAccessSuccessful at time 12.1093
+12.1098 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 12
+12.2244 /NodeList/5/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 4: start handover of UE with IMSI 2 RNTI 9 to CellId 9
+
+========== [EXP3 Epoch 12] t=12.245s ==========
+[State] Current BS pattern (Arm 14): 1011111011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 98.5495], Efficiency=98.5495 bps/J, Normalized reward=1
+[Reward] Throughput=1.30308e+06 bps, Energy=13222.6 J, Efficiency=98.5495 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 14: reward=1, prob=0.0219792, est_reward=45.4976, eta=0.00222222, new_weight=1.10639
+[Weights] Min=1, Max=1.10639, Avg=1.01466, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 41 (prob=0.0219332, random=0.927225)
+[NewArm] Selected Arm 41: 1111110110 (OFF: 6,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=12.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[6]: ACTIVE -> SLEEP
+  BS[7]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 12 -> 13, Next epoch at t=13.245s
+========================================
+
+12.3342 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 12 to CellId 5
+DoNotifyRandomAccessSuccessful at time 12.3353
+12.3358 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 16
+12.5972 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 16 to CellId 8
+DoNotifyRandomAccessSuccessful at time 12.5983
+12.5988 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 13
+12.9014 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 13 to CellId 5
+DoNotifyRandomAccessSuccessful at time 12.9025
+12.903 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 5: completed handover of UE with IMSI 3 RNTI 17
+13.0008 /NodeList/6/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 5: start handover of UE with IMSI 3 RNTI 17 to CellId 8
+DoNotifyRandomAccessSuccessful at time 13.002
+13.0025 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverEndOk eNB CellId 8: completed handover of UE with IMSI 3 RNTI 14
+
+========== [EXP3 Epoch 13] t=13.245s ==========
+[State] Current BS pattern (Arm 41): 1111110110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 98.5495], Efficiency=46.9354 bps/J, Normalized reward=0.0058604
+[Reward] Throughput=778736 bps, Energy=16591.7 J, Efficiency=46.9354 bps/J, Final reward=0.0058604
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 41: reward=0.0058604, prob=0.0219332, est_reward=0.267193, eta=0.00222222, new_weight=1.00059
+[Weights] Min=1, Max=1.10639, Avg=1.01468, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 29 (prob=0.0219329, random=0.657705)
+[NewArm] Selected Arm 29: 1110111110 (OFF: 3,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=13.245s
+  BS[3]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+[Summary] Epoch 13 -> 14, Next epoch at t=14.245s
+========================================
+
+13.7058 /NodeList/9/DeviceList/0/LteEnbRrc/HandoverStart eNB CellId 8: start handover of UE with IMSI 3 RNTI 14 to CellId 5
+
+========== [EXP3 Epoch 14] t=14.245s ==========
+[State] Current BS pattern (Arm 29): 1110111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[46.6311, 98.5495], Efficiency=48.3782 bps/J, Normalized reward=0.03365
+[Reward] Throughput=811824 bps, Energy=16780.8 J, Efficiency=48.3782 bps/J, Final reward=0.03365
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 29: reward=0.03365, prob=0.0219329, est_reward=1.53422, eta=0.00222222, new_weight=1.00342
+[Weights] Min=1, Max=1.10639, Avg=1.01475, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 7 (prob=0.0219314, random=0.163102)
+[NewArm] Selected Arm 7: 0111111101 (OFF: 0,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=14.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[3]: SLEEP -> ACTIVE
+  BS[8]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 14 -> 15, Next epoch at t=15.245s
+========================================
+
+
+========== [EXP3 Epoch 15] t=15.245s ==========
+[State] Current BS pattern (Arm 7): 0111111101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=22.7318 bps/J, Normalized reward=0
+[Reward] Throughput=438112 bps, Energy=19273.1 J, Efficiency=22.7318 bps/J, Final reward=0
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 7: reward=0, prob=0.0219314, est_reward=0, eta=0.00222222, new_weight=1
+[Weights] Min=1, Max=1.10639, Avg=1.01475, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 17 (prob=0.0219314, random=0.396496)
+[NewArm] Selected Arm 17: 1100111111 (OFF: 2,3)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=15.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[2]: ACTIVE -> SLEEP
+  BS[3]: ACTIVE -> SLEEP
+  BS[8]: SLEEP -> ACTIVE
+[Summary] Epoch 15 -> 16, Next epoch at t=16.245s
+========================================
+
+
+========== [EXP3 Epoch 16] t=16.245s ==========
+[State] Current BS pattern (Arm 17): 1100111111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=27.7259 bps/J, Normalized reward=0.0658704
+[Reward] Throughput=347176 bps, Energy=12521.7 J, Efficiency=27.7259 bps/J, Final reward=0.0658704
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 17: reward=0.0658704, prob=0.0219314, est_reward=3.00347, eta=0.00222222, new_weight=1.0067
+[Weights] Min=1, Max=1.10639, Avg=1.0149, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 23 (prob=0.0232771, random=0.515619)
+[NewArm] Selected Arm 23: 1101111110 (OFF: 2,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=16.245s
+  BS[3]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 16 -> 17, Next epoch at t=17.245s
+========================================
+
+
+========== [EXP3 Epoch 17] t=17.245s ==========
+[State] Current BS pattern (Arm 23): 1101111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=30.354 bps/J, Normalized reward=0.100533
+[Reward] Throughput=522248 bps, Energy=17205.3 J, Efficiency=30.354 bps/J, Final reward=0.100533
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 23: reward=0.100533, prob=0.0232771, est_reward=4.31898, eta=0.00222222, new_weight=1.07874
+[Weights] Min=1, Max=1.10639, Avg=1.01513, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 17 (prob=0.022056, random=0.396414)
+[NewArm] Selected Arm 17: 1100111111 (OFF: 2,3)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=17.245s
+  BS[3]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 17 -> 18, Next epoch at t=18.245s
+========================================
+
+
+========== [EXP3 Epoch 18] t=18.245s ==========
+[State] Current BS pattern (Arm 17): 1100111111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=30.884 bps/J, Normalized reward=0.107524
+[Reward] Throughput=431608 bps, Energy=13975.1 J, Efficiency=30.884 bps/J, Final reward=0.107524
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 17: reward=0.107524, prob=0.022056, est_reward=4.87506, eta=0.00222222, new_weight=1.01766
+[Weights] Min=1, Max=1.10639, Avg=1.01538, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 4 (prob=0.0219194, random=0.0897558)
+[NewArm] Selected Arm 4: 0111101111 (OFF: 0,5)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=18.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[2]: SLEEP -> ACTIVE
+  BS[3]: SLEEP -> ACTIVE
+  BS[5]: ACTIVE -> SLEEP
+[Summary] Epoch 18 -> 19, Next epoch at t=19.245s
+========================================
+
+
+========== [EXP3 Epoch 19] t=19.245s ==========
+[State] Current BS pattern (Arm 4): 0111101111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=23.3056 bps/J, Normalized reward=0.00756895
+[Reward] Throughput=428368 bps, Energy=18380.5 J, Efficiency=23.3056 bps/J, Final reward=0.00756895
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 4: reward=0.00756895, prob=0.0219194, est_reward=0.345309, eta=0.00222222, new_weight=1.00077
+[Weights] Min=1, Max=1.10639, Avg=1.01539, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 16 (prob=0.021919, random=0.36295)
+[NewArm] Selected Arm 16: 1011111110 (OFF: 1,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=19.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[1]: ACTIVE -> SLEEP
+  BS[5]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 19 -> 20, Next epoch at t=20.245s
+========================================
+
+
+========== [EXP3 Epoch 20] t=20.245s ==========
+[State] Current BS pattern (Arm 16): 1011111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=26.7541 bps/J, Normalized reward=0.0530525
+[Reward] Throughput=418728 bps, Energy=15651 J, Efficiency=26.7541 bps/J, Final reward=0.0530525
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 16: reward=0.0530525, prob=0.021919, est_reward=2.42039, eta=0.00222222, new_weight=1.00539
+[Weights] Min=1, Max=1.10639, Avg=1.01551, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 3 (prob=0.0226006, random=0.0751652)
+[NewArm] Selected Arm 3: 0111011111 (OFF: 0,4)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=20.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[1]: SLEEP -> ACTIVE
+  BS[4]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 20 -> 21, Next epoch at t=21.245s
+========================================
+
+
+========== [EXP3 Epoch 21] t=21.245s ==========
+[State] Current BS pattern (Arm 3): 0111011111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 98.5495], Efficiency=23.4532 bps/J, Normalized reward=0.00951577
+[Reward] Throughput=426192 bps, Energy=18172 J, Efficiency=23.4532 bps/J, Final reward=0.00951577
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 3: reward=0.00951577, prob=0.0226006, est_reward=0.421042, eta=0.00222222, new_weight=1.03569
+[Weights] Min=1, Max=1.10639, Avg=1.01553, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 41 (prob=0.021928, random=0.927859)
+[NewArm] Selected Arm 41: 1111110110 (OFF: 6,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=21.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[4]: SLEEP -> ACTIVE
+  BS[6]: ACTIVE -> SLEEP
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 21 -> 22, Next epoch at t=22.245s
+========================================
+
+
+========== [EXP3 Epoch 22] t=22.245s ==========
+[State] Current BS pattern (Arm 41): 1111110110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.7318, 48.3782], Efficiency=35.7175 bps/J, Normalized reward=0.506337
+[Reward] Throughput=593208 bps, Energy=16608.3 J, Efficiency=35.7175 bps/J, Final reward=0.506337
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 41: reward=0.506337, prob=0.021928, est_reward=23.0909, eta=0.00222222, new_weight=1.05328
+[Weights] Min=1, Max=1.10639, Avg=1.0167, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 38 (prob=0.0218936, random=0.852352)
+[NewArm] Selected Arm 38: 1111101110 (OFF: 5,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=22.245s
+  BS[5]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+[Summary] Epoch 22 -> 23, Next epoch at t=23.245s
+========================================
+
+
+========== [EXP3 Epoch 23] t=23.245s ==========
+[State] Current BS pattern (Arm 38): 1111101110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 48.3782], Efficiency=22.5801 bps/J, Normalized reward=0
+[Reward] Throughput=407216 bps, Energy=18034.3 J, Efficiency=22.5801 bps/J, Final reward=0
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 38: reward=0, prob=0.0218936, est_reward=0, eta=0.00222222, new_weight=1
+[Weights] Min=1, Max=1.10639, Avg=1.0167, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 40 (prob=0.0218936, random=0.889478)
+[NewArm] Selected Arm 40: 1111110101 (OFF: 6,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=23.245s
+  BS[5]: SLEEP -> ACTIVE
+  BS[6]: ACTIVE -> SLEEP
+  BS[8]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 23 -> 24, Next epoch at t=24.245s
+========================================
+
+
+========== [EXP3 Epoch 24] t=24.245s ==========
+[State] Current BS pattern (Arm 40): 1111110101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 35.7175], Efficiency=31.4873 bps/J, Normalized reward=0.678002
+[Reward] Throughput=486448 bps, Energy=15449 J, Efficiency=31.4873 bps/J, Final reward=0.678002
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 40: reward=0.678002, prob=0.0218936, est_reward=30.968, eta=0.00222222, new_weight=1.07124
+[Weights] Min=1, Max=1.10639, Avg=1.01829, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 5 (prob=0.021863, random=0.129804)
+[NewArm] Selected Arm 5: 0111110111 (OFF: 0,6)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=24.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[8]: SLEEP -> ACTIVE
+[Summary] Epoch 24 -> 25, Next epoch at t=25.245s
+========================================
+
+
+========== [EXP3 Epoch 25] t=25.245s ==========
+[State] Current BS pattern (Arm 5): 0111110111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 35.7175], Efficiency=27.5655 bps/J, Normalized reward=0.379478
+[Reward] Throughput=420120 bps, Energy=15240.8 J, Efficiency=27.5655 bps/J, Final reward=0.379478
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 5: reward=0.379478, prob=0.021863, est_reward=17.357, eta=0.00222222, new_weight=1.03932
+[Weights] Min=1, Max=1.10639, Avg=1.01916, Ratio=1.10639
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 14 (prob=0.0239341, random=0.319784)
+[NewArm] Selected Arm 14: 1011111011 (OFF: 1,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=25.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[1]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+  BS[7]: ACTIVE -> SLEEP
+[Summary] Epoch 25 -> 26, Next epoch at t=26.245s
+========================================
+
+
+========== [EXP3 Epoch 26] t=26.245s ==========
+[State] Current BS pattern (Arm 14): 1011111011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 35.7175], Efficiency=35.0026 bps/J, Normalized reward=0.945584
+[Reward] Throughput=496776 bps, Energy=14192.5 J, Efficiency=35.0026 bps/J, Final reward=0.945584
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 14: reward=0.945584, prob=0.0239341, est_reward=39.5079, eta=0.00222222, new_weight=1.20792
+[Weights] Min=1, Max=1.20792, Avg=1.02142, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 25 (prob=0.0218028, random=0.570063)
+[NewArm] Selected Arm 25: 1110101111 (OFF: 3,5)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=26.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[3]: ACTIVE -> SLEEP
+  BS[5]: ACTIVE -> SLEEP
+  BS[7]: SLEEP -> ACTIVE
+[Summary] Epoch 26 -> 27, Next epoch at t=27.245s
+========================================
+
+
+========== [EXP3 Epoch 27] t=27.245s ==========
+[State] Current BS pattern (Arm 25): 1110101111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 35.7175], Efficiency=27.7063 bps/J, Normalized reward=0.390196
+[Reward] Throughput=470752 bps, Energy=16990.8 J, Efficiency=27.7063 bps/J, Final reward=0.390196
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 25: reward=0.390196, prob=0.0218028, est_reward=17.8966, eta=0.00222222, new_weight=1.04057
+[Weights] Min=1, Max=1.20792, Avg=1.02232, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 37 (prob=0.0217856, random=0.824882)
+[NewArm] Selected Arm 37: 1111101101 (OFF: 5,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=27.245s
+  BS[3]: SLEEP -> ACTIVE
+  BS[8]: ACTIVE -> SLEEP
+[Summary] Epoch 27 -> 28, Next epoch at t=28.245s
+========================================
+
+
+========== [EXP3 Epoch 28] t=28.245s ==========
+[State] Current BS pattern (Arm 37): 1111101101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.5801, 35.7175], Efficiency=24.6303 bps/J, Normalized reward=0.156053
+[Reward] Throughput=465400 bps, Energy=18895.5 J, Efficiency=24.6303 bps/J, Final reward=0.156053
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 37: reward=0.156053, prob=0.0217856, est_reward=7.16311, eta=0.00222222, new_weight=1.01605
+[Weights] Min=1, Max=1.20792, Avg=1.02268, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 25 (prob=0.0225722, random=0.575783)
+[NewArm] Selected Arm 25: 1110101111 (OFF: 3,5)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=28.245s
+  BS[3]: ACTIVE -> SLEEP
+  BS[8]: SLEEP -> ACTIVE
+[Summary] Epoch 28 -> 29, Next epoch at t=29.245s
+========================================
+
+
+========== [EXP3 Epoch 29] t=29.245s ==========
+[State] Current BS pattern (Arm 25): 1110101111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7175], Efficiency=21.828 bps/J, Normalized reward=0
+[Reward] Throughput=331744 bps, Energy=15198.1 J, Efficiency=21.828 bps/J, Final reward=0
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 25: reward=0, prob=0.0225722, est_reward=0, eta=0.00222222, new_weight=1.04057
+[Weights] Min=1, Max=1.20792, Avg=1.02268, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 9 (prob=0.0217788, random=0.209909)
+[NewArm] Selected Arm 9: 1001111111 (OFF: 1,2)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=29.245s
+  BS[1]: ACTIVE -> SLEEP
+  BS[2]: ACTIVE -> SLEEP
+  BS[3]: SLEEP -> ACTIVE
+  BS[5]: SLEEP -> ACTIVE
+[Summary] Epoch 29 -> 30, Next epoch at t=30.245s
+========================================
+
+
+========== [EXP3 Epoch 30] t=30.245s ==========
+[State] Current BS pattern (Arm 9): 1001111111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=35.7546 bps/J, Normalized reward=1
+[Reward] Throughput=469432 bps, Energy=13129.3 J, Efficiency=35.7546 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 9: reward=1, prob=0.0217788, est_reward=45.9163, eta=0.00222222, new_weight=1.10742
+[Weights] Min=1, Max=1.20792, Avg=1.02506, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 33 (prob=0.0217332, random=0.739713)
+[NewArm] Selected Arm 33: 1111011101 (OFF: 4,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=30.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[2]: SLEEP -> ACTIVE
+  BS[4]: ACTIVE -> SLEEP
+  BS[8]: ACTIVE -> SLEEP
+[Summary] Epoch 30 -> 31, Next epoch at t=31.245s
+========================================
+
+
+========== [EXP3 Epoch 31] t=31.245s ==========
+[State] Current BS pattern (Arm 33): 1111011101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=22.0458 bps/J, Normalized reward=0.0156381
+[Reward] Throughput=394640 bps, Energy=17900.9 J, Efficiency=22.0458 bps/J, Final reward=0.0156381
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 33: reward=0.0156381, prob=0.0217332, est_reward=0.71955, eta=0.00222222, new_weight=1.0016
+[Weights] Min=1, Max=1.20792, Avg=1.0251, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 40 (prob=0.0231225, random=0.908746)
+[NewArm] Selected Arm 40: 1111110101 (OFF: 6,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=31.245s
+  BS[4]: SLEEP -> ACTIVE
+  BS[6]: ACTIVE -> SLEEP
+[Summary] Epoch 31 -> 32, Next epoch at t=32.245s
+========================================
+
+
+========== [EXP3 Epoch 32] t=32.245s ==========
+[State] Current BS pattern (Arm 40): 1111110101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=28.0038 bps/J, Normalized reward=0.443453
+[Reward] Throughput=466776 bps, Energy=16668.3 J, Efficiency=28.0038 bps/J, Final reward=0.443453
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 40: reward=0.443453, prob=0.0231225, est_reward=19.1785, eta=0.00222222, new_weight=1.11788
+[Weights] Min=1, Max=1.20792, Avg=1.02614, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 8 (prob=0.0217128, random=0.180764)
+[NewArm] Selected Arm 8: 0111111110 (OFF: 0,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=32.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+  BS[8]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 32 -> 33, Next epoch at t=33.245s
+========================================
+
+
+========== [EXP3 Epoch 33] t=33.245s ==========
+[State] Current BS pattern (Arm 8): 0111111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=24.4746 bps/J, Normalized reward=0.190039
+[Reward] Throughput=436112 bps, Energy=17819 J, Efficiency=24.4746 bps/J, Final reward=0.190039
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 8: reward=0.190039, prob=0.0217128, est_reward=8.75238, eta=0.00222222, new_weight=1.01964
+[Weights] Min=1, Max=1.20792, Avg=1.02657, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 36 (prob=0.0217045, random=0.808843)
+[NewArm] Selected Arm 36: 1111101011 (OFF: 5,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=33.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[5]: ACTIVE -> SLEEP
+  BS[7]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 33 -> 34, Next epoch at t=34.245s
+========================================
+
+
+========== [EXP3 Epoch 34] t=34.245s ==========
+[State] Current BS pattern (Arm 36): 1111101011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=23.8822 bps/J, Normalized reward=0.147504
+[Reward] Throughput=407936 bps, Energy=17081.2 J, Efficiency=23.8822 bps/J, Final reward=0.147504
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 36: reward=0.147504, prob=0.0217045, est_reward=6.79601, eta=0.00222222, new_weight=1.01522
+[Weights] Min=1, Max=1.20792, Avg=1.02691, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 40 (prob=0.023994, random=0.908701)
+[NewArm] Selected Arm 40: 1111110101 (OFF: 6,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=34.245s
+  BS[5]: SLEEP -> ACTIVE
+  BS[6]: ACTIVE -> SLEEP
+  BS[7]: SLEEP -> ACTIVE
+  BS[8]: ACTIVE -> SLEEP
+[Summary] Epoch 34 -> 35, Next epoch at t=35.245s
+========================================
+
+
+========== [EXP3 Epoch 35] t=35.245s ==========
+[State] Current BS pattern (Arm 40): 1111110101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=27.9692 bps/J, Normalized reward=0.440966
+[Reward] Throughput=425544 bps, Energy=15214.8 J, Efficiency=27.9692 bps/J, Final reward=0.440966
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 40: reward=0.440966, prob=0.023994, est_reward=18.3782, eta=0.00222222, new_weight=1.16448
+[Weights] Min=1, Max=1.20792, Avg=1.02795, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 16 (prob=0.0217834, random=0.359534)
+[NewArm] Selected Arm 16: 1011111110 (OFF: 1,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=35.245s
+  BS[1]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+  BS[8]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 35 -> 36, Next epoch at t=36.245s
+========================================
+
+
+========== [EXP3 Epoch 36] t=36.245s ==========
+[State] Current BS pattern (Arm 16): 1011111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=28.8202 bps/J, Normalized reward=0.502071
+[Reward] Throughput=462704 bps, Energy=16054.9 J, Efficiency=28.8202 bps/J, Final reward=0.502071
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 16: reward=0.502071, prob=0.0217834, est_reward=23.0483, eta=0.00222222, new_weight=1.05823
+[Weights] Min=1, Max=1.20792, Avg=1.02912, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 19 (prob=0.0216563, random=0.432324)
+[NewArm] Selected Arm 19: 1101101111 (OFF: 2,5)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=36.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[2]: ACTIVE -> SLEEP
+  BS[5]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 36 -> 37, Next epoch at t=37.245s
+========================================
+
+
+========== [EXP3 Epoch 37] t=37.245s ==========
+[State] Current BS pattern (Arm 19): 1101101111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=28.4807 bps/J, Normalized reward=0.477697
+[Reward] Throughput=481824 bps, Energy=16917.6 J, Efficiency=28.4807 bps/J, Final reward=0.477697
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 19: reward=0.477697, prob=0.0216563, est_reward=22.0581, eta=0.00222222, new_weight=1.05024
+[Weights] Min=1, Max=1.20792, Avg=1.03024, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 27 (prob=0.0235467, random=0.615629)
+[NewArm] Selected Arm 27: 1110111011 (OFF: 3,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=37.245s
+  BS[2]: SLEEP -> ACTIVE
+  BS[3]: ACTIVE -> SLEEP
+  BS[5]: SLEEP -> ACTIVE
+  BS[7]: ACTIVE -> SLEEP
+[Summary] Epoch 37 -> 38, Next epoch at t=38.245s
+========================================
+
+
+========== [EXP3 Epoch 38] t=38.245s ==========
+[State] Current BS pattern (Arm 27): 1110111011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[21.828, 35.7546], Efficiency=28.4301 bps/J, Normalized reward=0.474064
+[Reward] Throughput=332120 bps, Energy=11682 J, Efficiency=28.4301 bps/J, Final reward=0.474064
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 27: reward=0.474064, prob=0.0235467, est_reward=20.133, eta=0.00222222, new_weight=1.14872
+[Weights] Min=1, Max=1.20792, Avg=1.03135, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 29 (prob=0.0216805, random=0.654451)
+[NewArm] Selected Arm 29: 1110111110 (OFF: 3,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=38.245s
+  BS[7]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 38 -> 39, Next epoch at t=39.245s
+========================================
+
+
+========== [EXP3 Epoch 39] t=39.245s ==========
+[State] Current BS pattern (Arm 29): 1110111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.0458, 35.7546], Efficiency=30.025 bps/J, Normalized reward=0.582048
+[Reward] Throughput=409032 bps, Energy=13623.1 J, Efficiency=30.025 bps/J, Final reward=0.582048
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 29: reward=0.582048, prob=0.0216805, est_reward=26.8467, eta=0.00222222, new_weight=1.0651
+[Weights] Min=1, Max=1.20792, Avg=1.03272, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 36 (prob=0.0218832, random=0.820841)
+[NewArm] Selected Arm 36: 1111101011 (OFF: 5,7)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=39.245s
+  BS[3]: SLEEP -> ACTIVE
+  BS[5]: ACTIVE -> SLEEP
+  BS[7]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 39 -> 40, Next epoch at t=40.245s
+========================================
+
+
+========== [EXP3 Epoch 40] t=40.245s ==========
+[State] Current BS pattern (Arm 36): 1111101011 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[22.0458, 31.1436], Efficiency=31.1436 bps/J, Normalized reward=1
+[Reward] Throughput=452912 bps, Energy=14542.7 J, Efficiency=31.1436 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 36: reward=1, prob=0.0218832, est_reward=45.6972, eta=0.00222222, new_weight=1.12373
+[Weights] Min=1, Max=1.20792, Avg=1.03513, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 28 (prob=0.0215434, random=0.644365)
+[NewArm] Selected Arm 28: 1110111101 (OFF: 3,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=40.245s
+  BS[3]: ACTIVE -> SLEEP
+  BS[5]: SLEEP -> ACTIVE
+  BS[7]: SLEEP -> ACTIVE
+  BS[8]: ACTIVE -> SLEEP
+[Summary] Epoch 40 -> 41, Next epoch at t=41.245s
+========================================
+
+
+========== [EXP3 Epoch 41] t=41.245s ==========
+[State] Current BS pattern (Arm 28): 1110111101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[23.8822, 31.1436], Efficiency=27.6817 bps/J, Normalized reward=0.523245
+[Reward] Throughput=366224 bps, Energy=13229.8 J, Efficiency=27.6817 bps/J, Final reward=0.523245
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 28: reward=0.523245, prob=0.0215434, est_reward=24.288, eta=0.00222222, new_weight=1.05546
+[Weights] Min=1, Max=1.20792, Avg=1.03637, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 22 (prob=0.0215204, random=0.488131)
+[NewArm] Selected Arm 22: 1101111101 (OFF: 2,8)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=41.245s
+  BS[2]: ACTIVE -> SLEEP
+  BS[3]: SLEEP -> ACTIVE
+[Summary] Epoch 41 -> 42, Next epoch at t=42.245s
+========================================
+
+
+========== [EXP3 Epoch 42] t=42.245s ==========
+[State] Current BS pattern (Arm 22): 1101111101 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[23.8822, 31.1436], Efficiency=27.7643 bps/J, Normalized reward=0.534624
+[Reward] Throughput=430040 bps, Energy=15488.9 J, Efficiency=27.7643 bps/J, Final reward=0.534624
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 22: reward=0.534624, prob=0.0215204, est_reward=24.8427, eta=0.00222222, new_weight=1.05676
+[Weights] Min=1, Max=1.20792, Avg=1.03763, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 16 (prob=0.0226193, random=0.365801)
+[NewArm] Selected Arm 16: 1011111110 (OFF: 1,9)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=42.245s
+  BS[1]: ACTIVE -> SLEEP
+  BS[2]: SLEEP -> ACTIVE
+  BS[8]: SLEEP -> ACTIVE
+  BS[9]: ACTIVE -> SLEEP
+[Summary] Epoch 42 -> 43, Next epoch at t=43.245s
+========================================
+
+
+========== [EXP3 Epoch 43] t=43.245s ==========
+[State] Current BS pattern (Arm 16): 1011111110 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[23.8822, 35.6206], Efficiency=35.6206 bps/J, Normalized reward=1
+[Reward] Throughput=473392 bps, Energy=13289.8 J, Efficiency=35.6206 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 16: reward=1, prob=0.0226193, est_reward=44.21, eta=0.00222222, new_weight=1.16747
+[Weights] Min=1, Max=1.20792, Avg=1.04006, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 20 (prob=0.021452, random=0.446836)
+[NewArm] Selected Arm 20: 1101110111 (OFF: 2,6)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=43.245s
+  BS[1]: SLEEP -> ACTIVE
+  BS[2]: ACTIVE -> SLEEP
+  BS[6]: ACTIVE -> SLEEP
+  BS[9]: SLEEP -> ACTIVE
+[Summary] Epoch 43 -> 44, Next epoch at t=44.245s
+========================================
+
+
+========== [EXP3 Epoch 44] t=44.245s ==========
+[State] Current BS pattern (Arm 20): 1101110111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[27.6817, 44.2909], Efficiency=44.2909 bps/J, Normalized reward=1
+[Reward] Throughput=648176 bps, Energy=14634.5 J, Efficiency=44.2909 bps/J, Final reward=1
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 20: reward=1, prob=0.021452, est_reward=46.6158, eta=0.00222222, new_weight=1.10915
+[Weights] Min=1, Max=1.20792, Avg=1.04248, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 4 (prob=0.0214219, random=0.0943273)
+[NewArm] Selected Arm 4: 0111101111 (OFF: 0,5)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=44.245s
+  BS[0]: ACTIVE -> SLEEP
+  BS[2]: SLEEP -> ACTIVE
+  BS[5]: ACTIVE -> SLEEP
+  BS[6]: SLEEP -> ACTIVE
+[Summary] Epoch 44 -> 45, Next epoch at t=45.245s
+========================================
+
+
+========== [EXP3 Epoch 45] t=45.245s ==========
+[State] Current BS pattern (Arm 4): 0111101111 (Active BSs: 8/10)
+[Phase 1] Computing reward for previous epoch...
+[Reward] Window=[27.6817, 44.2909], Efficiency=34.4094 bps/J, Normalized reward=0.405061
+[Reward] Throughput=582144 bps, Energy=16918.1 J, Efficiency=34.4094 bps/J, Final reward=0.405061
+[Phase 2] Updating EXP3 weights...
+[EXP3] Updated weight for arm 4: reward=0.405061, prob=0.0214219, est_reward=18.9087, eta=0.00222222, new_weight=1.04372
+[Weights] Min=1, Max=1.20792, Avg=1.04344, Ratio=1.20792
+[Phase 3] Selecting new arm...
+[EXP3] Sampled arm 10 (prob=0.0213897, random=0.235057)
+[NewArm] Selected Arm 10: 1010111111 (OFF: 1,3)
+[Phase 4] Applying new BS pattern...
+[StateLayer] Applying state transition at t=45.245s
+  BS[0]: SLEEP -> ACTIVE
+  BS[1]: ACTIVE -> SLEEP
+  BS[3]: ACTIVE -> SLEEP
+  BS[5]: SLEEP -> ACTIVE
+[Summary] Epoch 45 -> 46, Next epoch at t=46.245s
+========================================
+
+assert failed. cond="false", msg="ProcedureCode NOT SUPPORTED!!!", +45.504400003s 13 file=/home/hoseong/workspace/ns3-mmwave/src/lte/model/epc-x2.cc, line=571
+terminate called without an active exception
+Command 'build/scratch/ns3-dev-EXP3_Epoch_Switching_Bs_v2_1-default --runNumber=53 --outPath=./' died with <Signals.SIGABRT: 6>.

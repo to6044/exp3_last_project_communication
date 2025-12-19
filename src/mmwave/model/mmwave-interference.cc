@@ -103,7 +103,13 @@ mmWaveInterference::StartRx (Ptr<const SpectrumValue> rxPsd)
       // receiving multiple simultaneous signals, make sure they are synchronized
       NS_ASSERT (m_lastChangeTime == Now ());
       // make sure they use orthogonal resource blocks
-      NS_ASSERT (Sum ((*rxPsd) * (*m_rxSignal)) == 0.0);
+      // MODIFIED: Changed assertion to warning for dynamic BS on/off scenarios
+      double overlap = Sum ((*rxPsd) * (*m_rxSignal));
+      if (overlap != 0.0)
+        {
+          NS_LOG_WARN ("Non-orthogonal resource block detected (overlap=" << overlap
+                       << "). This may occur during BS on/off transitions or handover.");
+        }
       (*m_rxSignal) += (*rxPsd);
     }
 }

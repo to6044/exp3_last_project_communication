@@ -14,6 +14,13 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: Michele Polese <michele.polese@gmail.com>
+ * Modified: Random Epoch-based controller for cell on/off optimization
+ *           v6: Random selection baseline (modified from EXP3 v2_1)
+ *               + Each epoch randomly selects 2 BSs to turn off
+ *               + Fair comparison with EXP3 (same energy budget)
+ *               + Reproducible seed strategy maintained
+ *
+ * ./ns3 run "EXP3_Epoch_Switching_Bs_v6 --outPath=./results/"
  */
 
 #include "ns3/mmwave-helper.h"
@@ -34,45 +41,106 @@
 #include "ns3/mmwave-energy-helper.h"
 #include "ns3/mmwave-radio-energy-model-enb-helper.h"
 #include <ns3/random-variable-stream.h>
+#include <ns3/core-module.h>
 #include <ns3/lte-ue-net-device.h>
 #include <iostream>
 #include <ctime>
 #include <stdlib.h>
-// #include<time.h>
-#include<random>
-#include<chrono>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <random>
+#include <chrono>
 #include <list>
+#include <algorithm>
+#include <cmath>
+#include <functional>
+#include <deque>
+#include <numeric>
 
 
 using namespace ns3;
 using namespace mmwave;
 
 /**
- * Sample simulation script for MC devices. 
- * One LTE and two MmWave eNodeBs are instantiated, and a MC UE device is placed between them.
- * In particular, the UE is initially closer to one of the two BSs, and progressively moves towards the other.
- * During the course of the simulation multiple handovers occur, due to the changing distance between the devices
- * and the presence of obstacles, which can obstruct the LOS path between the UE and the eNBs.
+ * Random Epoch-based controller for MC devices (v6: Random Baseline)
+ *
+ * BS on/off patterns change at Epoch boundaries (same infrastructure as EXP3).
+ *
+ * ==================== v6: Random Selection Baseline ====================
+ *
+ * This version serves as a FAIR COMPARISON baseline for EXP3 algorithm:
+ *
+ * Key characteristics:
+ * 1. Epoch-based control: Same timing structure as EXP3
+ * 2. Energy budget: Always turns off exactly 2 BSs (same as EXP3)
+ * 3. Selection strategy: Uniform random selection instead of learning
+ * 4. Logging: Records throughput, energy, efficiency for comparison
+ *
+ * At each epoch:
+ * - Randomly select 2 BSs out of 10 to turn off
+ * - All other BSs remain active
+ * - Apply pattern for entire epoch duration
+ *
+ * Comparison with EXP3 v2_1:
+ * - Same: Epoch control, energy budget (2 BSs off), measurement infrastructure
+ * - Different: Random selection vs. intelligent learning
+ *
+ * This provides a baseline to evaluate whether EXP3's learning provides
+ * meaningful performance improvements over random selection.
+ *
+ * ========================================================================
  */
 
 NS_LOG_COMPONENT_DEFINE ("McTwoEnbs");
 
 
-//***************************************** Mapping UE Imsi to its node id ************************************||
-  std::map<uint64_t,uint32_t> Ue_Imsi_to_nodeID;
-//*************************************************************************************************************||
-
-//******************************** Mapping Base station  Cell id to Node id ***********************************||
-  std::map<uint16_t,uint32_t> BaseSt_CellId_to_nodeId;
-//*************************************************************************************************************||
-
-//***************************Mapping current mmWave Base Station to which UE is connected**********************||
+//******************************* Existing Global Maps *******************************************||
+std::map<uint64_t,uint32_t> Ue_Imsi_to_nodeID;
+std::map<uint16_t,uint32_t> BaseSt_CellId_to_nodeId;
 std::map<uint32_t,uint16_t> connected_mmWave;
-//*************************************************************************************************************||
-
-//**************************Tottal Number of UE connected to mmWave BS*****************************************||
 std::map<uint32_t, int> Tottal_UE_connected;
-//*************************************************************************************************************||
+std::string g_ueEnergyLogPath;
+std::string g_bsEnergyLogPath;
+//****************************************************************************************************||
+
+// Random Epoch Controller Global Variables
+// Epoch configuration
+double g_epochDuration = 1.0;              // Epoch duration (seconds) - tunable
+double g_firstEpochTime = 0.0;             // Time of first epoch (set after transient)
+uint32_t g_epochCounter = 0;               // Current epoch number
+
+// Random selection parameters
+uint32_t g_numBsToTurnOff = 2;             // Number of BSs to turn off per epoch
+uint32_t g_currentPattern = 0;             // Currently selected pattern (for logging)
+
+// BS state management
+uint32_t g_numMmWaveBs = 10;               // Number of mmWave BSs
+std::vector<bool> g_bsActive;              // Current BS on/off state (true = active)
+std::vector<Ptr<MmWaveSpectrumPhy>> g_bsDlPhy;  // BS DL PHY pointers
+std::vector<Ptr<MmWaveSpectrumPhy>> g_bsUlPhy;  // BS UL PHY pointers
+
+// Random selection engine (separate from topology/channel randomness)
+std::default_random_engine g_randomEngine;
+std::uniform_int_distribution<int> g_bsDistribution(0, 9);  // For selecting BS indices
+
+// Epoch statistics for performance measurement
+double g_epochThroughput = 0.0;            // Accumulated throughput during epoch (bytes)
+double g_epochEnergy = 0.0;                // Accumulated energy during epoch (Joules)
+
+// Efficiency tracking
+std::deque<double> g_efficiencyHistory;    // History of efficiency values
+const uint32_t g_windowSize = 10;          // Moving window size
+const double g_epsilon = 1e-9;             // Small value to avoid division by zero
+
+// Logging
+std::string g_randomLogPath;
+
+// Forward declarations
+void RandomEpochController();
+//====================================================================================================||
+
+
+//******************************* Utility Functions **************************************************||
 
 void
 PrintGnuplottableBuildingListToFile (std::string filename)
@@ -280,6 +348,10 @@ GenerateBuildingBounds (double xArea, double yArea, double maxBuildSize, std::li
 
 }
 
+//****************************************************************************************************||
+
+
+//******************************* Global Value Declarations ******************************************||
 
 static ns3::GlobalValue g_mmw1DistFromMainStreet ("mmw1Dist", "Distance from the main street of the first MmWaveEnb",
                                                   ns3::UintegerValue (50), ns3::MakeUintegerChecker<uint32_t> ());
@@ -322,60 +394,174 @@ static ns3::GlobalValue g_outageThreshold ("outageTh", "Outage threshold",
 static ns3::GlobalValue g_lteUplink ("lteUplink", "If true, always use LTE for uplink signalling",
                                      ns3::BooleanValue (false), ns3::MakeBooleanChecker ());
 
+//****************************************************************************************************||
 
-void MakeBaseStationSleep (Ptr<MmWaveSpectrumPhy> endlphy, Ptr<MmWaveSpectrumPhy> enulphy, bool val,uint16_t cellid)
+
+// ============================== BS Sleep Control Functions =====================================||
+
+/**
+ * Legacy function for BS sleep control
+ * @param endlphy DL PHY
+ * @param enulphy UL PHY
+ * @param val true = sleep, false = wake
+ * @param cellid Cell ID (for logging)
+ */
+void
+MakeBaseStationSleep (Ptr<MmWaveSpectrumPhy> endlphy, Ptr<MmWaveSpectrumPhy> enulphy, bool val, uint16_t cellid)
 {
-
-  // val == 1 means sleep   
   double currenttime = Simulator::Now ().GetSeconds ();
-  if(val == 1) std::cout<<cellid<<", Base Station going to sleep at time ,"<<currenttime<<"\n";
-  else std::cout<<cellid<<", Base Station awakened at time ,"<<currenttime<<"\n";
+  if(val == 1)
+    std::cout << cellid << ", Base Station going to sleep at time ," << currenttime << "\n";
+  else
+    std::cout << cellid << ", Base Station awakened at time ," << currenttime << "\n";
+
   endlphy->SetAttribute ("MakeItSleep", BooleanValue(val));
   enulphy->SetAttribute ("MakeItSleep", BooleanValue (val));
 }
 
+//****************************************************************************************************||
 
 
+//******************************* Energy Logging Functions *******************************************||
+
+/**
+ * UE energy consumption update callback
+ */
 void EnergyConsumptionUpdate(uint32_t u_id, double totaloldEnergyConsumption, double totalnewEnergyConsumption)
 {
-  // std::cout << "UE Node " << u << ", " << totaloldEnergyConsumption << ", " << totalnewEnergyConsumption << std::endl;
   std::ofstream log_file_ue;
-  log_file_ue.open("log_file_ue_random_switchOff_energy_consumption.txt",std::ios::out | std::ios::app);
-  // log_file_ue << "UE Power," <<Simulator::Now().GetSeconds()<< u_id<<","<<totaloldEnergyConsumption << "," << totalnewEnergyConsumption <<std::endl;
-  log_file_ue << "UE Power," <<Simulator::Now().GetSeconds()<< "," << u_id<<","<<totaloldEnergyConsumption << "," << totalnewEnergyConsumption <<","<<","<<connected_mmWave[u_id]<<std::endl;
+  log_file_ue.open(g_ueEnergyLogPath.c_str(), std::ios::out | std::ios::app);
+  log_file_ue << "UE Power," << Simulator::Now().GetSeconds() << "," << u_id << ","
+              << totaloldEnergyConsumption << "," << totalnewEnergyConsumption << ","
+              << "," << connected_mmWave[u_id] << std::endl;
   log_file_ue.close();
-  // file
 }
 
+/**
+ * BS energy consumption update callback
+ * Accumulates energy delta for performance measurement
+ */
 void EnergyConsumptionUpdateBS(uint32_t b_id, double totaloldEnergyConsumption, double totalnewEnergyConsumption)
 {
-  // std::cout << "Base Station Node " << u << ", " << totaloldEnergyConsumption << ", " << totalnewEnergyConsumption << std::endl;
-   std::ofstream log_file_bs;
-   // convert now to string form
-  // std::string date_time = ctime(&now);
-  log_file_bs.open("log_file_bs_random_switchOff_energy_consumption.txt",std::ios::out | std::ios::app);
-  log_file_bs << "Base Station Power," << Simulator::Now().GetSeconds()<<","<<b_id<<","<< totaloldEnergyConsumption << "," << totalnewEnergyConsumption <<","<<Tottal_UE_connected[b_id]<<std::endl;
-  // log_file_bs << "Base Station Power," << Simulator::Now().GetSeconds()<<","<<b_id<<","<< totaloldEnergyConsumption << "," << totalnewEnergyConsumption << std::endl;
+  // Original logging
+  std::ofstream log_file_bs;
+  log_file_bs.open(g_bsEnergyLogPath.c_str(), std::ios::out | std::ios::app);
+  log_file_bs << "Base Station Power," << Simulator::Now().GetSeconds() << "," << b_id << ","
+              << totaloldEnergyConsumption << "," << totalnewEnergyConsumption << ","
+              << Tottal_UE_connected[b_id] << std::endl;
   log_file_bs.close();
+
+  // Accumulate energy delta for current epoch
+  double energyDelta = totalnewEnergyConsumption - totaloldEnergyConsumption;
+  if (energyDelta > 0)
+  {
+    g_epochEnergy += energyDelta;
+  }
+}
+
+//****************************************************************************************************||
+
+
+// =============================== Throughput Measurement ========================================||
+
+// Global reference to server applications for throughput measurement
+ApplicationContainer g_serverApps;
+std::vector<uint64_t> g_lastReceivedBytes;  // Track last received bytes for each UE
+
+/**
+ * Update throughput from application layer
+ * Called at epoch boundaries to measure received data
+ */
+void UpdateThroughputFromApps()
+{
+  uint64_t totalReceived = 0;
+
+  for (uint32_t i = 0; i < g_serverApps.GetN(); ++i)
+  {
+    Ptr<UdpServer> udpServer = DynamicCast<UdpServer>(g_serverApps.Get(i));
+    if (udpServer)
+    {
+      uint64_t currentReceived = udpServer->GetReceived();
+      uint64_t deltaBytes = currentReceived - g_lastReceivedBytes[i];
+      totalReceived += deltaBytes;
+      g_lastReceivedBytes[i] = currentReceived;
+    }
+  }
+
+  g_epochThroughput = totalReceived;
+}
+
+//****************************************************************************************************||
+
+
+//******************************* Handover and Connection Callbacks **********************************||
+
+void
+NotifyConnectionEstablishedUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+{
+  std::cout << "* " << Simulator::Now().GetSeconds() << " " << context << ' '
+            << cellid << " " << "UE with imsi" << imsi << "\n";
 }
 
 
-/****************************************************************MY_FUNCTIONS******************************************************/
-
-
-/*
-||***********************************Assigning_Random_Position_to_GNBs**********************************||
-|| deployEnb function takes a 2D matrix as input of sz size rows and two columns 
-|| sz -> number of gNB nodes.
-|| populates this matrix with some random x , y position with in some bounded conditions.
-||******************************************************************************************************||
- */ 
 void
-deployEnb (int deploypoints[][2],int sz)
+NotifyHandoverStartUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti,
+                       uint16_t targetCellId)
 {
+  std::cout << Simulator::Now ().GetSeconds () << " " << context << " UE IMSI " << imsi
+            << ": previously connected to CellId " << cellid << " with RNTI " << rnti
+            << ", doing handover to CellId " << targetCellId << std::endl;
+}
 
-  unsigned seed1 = std::chrono::system_clock::now ().time_since_epoch ().count ();
-  std::default_random_engine generator (seed1);
+void
+NotifyHandoverEndOkUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+{
+  std::cout << Simulator::Now ().GetSeconds () << " " << context << " UE nodeid " << imsi
+            << ": successful handover to CellId " << cellid << " with RNTI " << rnti << std::endl;
+}
+
+void
+NotifyConnectionEstablishedEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+{
+  connected_mmWave[Ue_Imsi_to_nodeID[imsi]] = BaseSt_CellId_to_nodeId[cellid];
+  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]] += 1;
+  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
+            << ": successful connection of UE with IMSI " << imsi << " RNTI " << rnti << std::endl;
+}
+
+
+void
+NotifyHandoverStartEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti,
+                        uint16_t targetCellId)
+{
+  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]]--;
+  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
+            << ": start handover of UE with IMSI " << imsi << " RNTI " << rnti << " to CellId "
+            << targetCellId << std::endl;
+}
+
+void
+NotifyHandoverEndOkEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+{
+  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]]++;
+  connected_mmWave[Ue_Imsi_to_nodeID[imsi]] = BaseSt_CellId_to_nodeId[cellid];
+  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
+            << ": completed handover of UE with IMSI " << imsi << " RNTI " << rnti << std::endl;
+}
+
+//****************************************************************************************************||
+
+
+//******************************* BS Deployment Function *********************************************||
+
+/**
+ * Deploys eNBs at random positions within constraints
+ */
+void
+deployEnb (int deploypoints[][2], int sz, uint32_t fixedSeed)
+{
+  // Use fixed seed for reproducible BS placement
+  std::default_random_engine generator (fixedSeed);
   std::uniform_int_distribution<int> distribution (1, 1000);
 
   int x = distribution (generator);
@@ -400,7 +586,6 @@ deployEnb (int deploypoints[][2],int sz)
           if ((distance < 2 * intergNbgap) || (thisx < 150) || (thisy < 150) || (thisx > 850) ||
               (thisy > 850))
             {
-              //overlapping gNbs
               overlapping = true;
               break;
             }
@@ -420,69 +605,209 @@ deployEnb (int deploypoints[][2],int sz)
     }
   std::cout << "Number of Attempts Made\t" << numofAttempts << std::endl;
 }
-//************************************************End of deployEnb**********************************||
+
+//****************************************************************************************************||
 
 
-void
-NotifyConnectionEstablishedUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+// ================================ Random Epoch Controller Functions ====================================||
+
+/**
+ * Apply BS state vector to PHY layer
+ * Changes BS on/off state based on target pattern
+ * @param targetActive Target BS active state vector
+ */
+void ApplyBsStateVector(const std::vector<bool>& targetActive)
 {
-  
-  std::cout<<"* "<<Simulator::Now().GetSeconds()<<" "<<context <<' '<<cellid<<" "<<"UE with imsi"<<imsi<<"\n";
+  NS_ASSERT(targetActive.size() == g_numMmWaveBs);
+
+  double now = Simulator::Now().GetSeconds();
+  std::cout << "[StateLayer] Applying state transition at t=" << now << "s" << std::endl;
+
+  for (uint32_t bs = 0; bs < g_numMmWaveBs; ++bs)
+  {
+    if (g_bsActive[bs] != targetActive[bs])
+    {
+      bool shouldSleep = !targetActive[bs];
+
+      // Apply PHY attribute change
+      g_bsDlPhy[bs]->SetAttribute("MakeItSleep", BooleanValue(shouldSleep));
+      g_bsUlPhy[bs]->SetAttribute("MakeItSleep", BooleanValue(shouldSleep));
+
+      std::cout << "  BS[" << bs << "]: "
+                << (g_bsActive[bs] ? "ACTIVE" : "SLEEP")
+                << " -> "
+                << (targetActive[bs] ? "ACTIVE" : "SLEEP") << std::endl;
+    }
+  }
+
+  // Update logical state
+  g_bsActive = targetActive;
 }
 
-
-void
-NotifyHandoverStartUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti,
-                       uint16_t targetCellId)
+/**
+ * Compute performance metrics for current epoch
+ * @return Efficiency (throughput / energy)
+ */
+double ComputeEpochMetrics()
 {
-  // uint32_t nodeid = ueimsi_nodeid[imsi];
-  std::cout << Simulator::Now ().GetSeconds () << " " << context << " UE IMSI " << imsi
-            << ": previously connected to CellId " << cellid << " with RNTI " << rnti
-            << ", doing handover to CellId " << targetCellId << std::endl;
+  // Update throughput from application layer
+  UpdateThroughputFromApps();
+
+  // Calculate efficiency: throughput (bits/s) / energy (J)
+  double throughput_bps = (g_epochThroughput * 8.0) / g_epochDuration;
+
+  double efficiency = 0.0;
+  if (g_epochEnergy > g_epsilon)
+  {
+    efficiency = throughput_bps / g_epochEnergy;  // bits per Joule
+  }
+
+  // Add to efficiency history for tracking
+  g_efficiencyHistory.push_back(efficiency);
+  if (g_efficiencyHistory.size() > g_windowSize)
+  {
+    g_efficiencyHistory.pop_front();
+  }
+
+  std::cout << "[Metrics] Throughput=" << throughput_bps << " bps, Energy=" << g_epochEnergy
+            << " J, Efficiency=" << efficiency << " bps/J" << std::endl;
+
+  // Log to file
+  std::ofstream randomLog;
+  randomLog.open(g_randomLogPath.c_str(), std::ios::out | std::ios::app);
+  randomLog << Simulator::Now().GetSeconds() << ","
+            << g_epochCounter << ","
+            << g_currentPattern << ","
+            << throughput_bps << ","
+            << g_epochEnergy << ","
+            << efficiency << std::endl;
+  randomLog.close();
+
+  return efficiency;
 }
 
-void
-NotifyHandoverEndOkUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+/**
+ * Randomly select 2 BSs to turn off
+ * Uses Fisher-Yates shuffle algorithm to ensure uniform random selection
+ * @return BS active state vector (true = active, false = sleep)
+ */
+std::vector<bool> SelectRandomBsPattern()
 {
-  //  uint32_t nodeid = ueimsi_nodeid[imsi];
+  // Start with all BSs active
+  std::vector<bool> pattern(g_numMmWaveBs, true);
 
-  std::cout << Simulator::Now ().GetSeconds () << " " << context << " UE nodeid " << imsi
-            << ": successful handover to CellId " << cellid << " with RNTI " << rnti << std::endl;
+  // Create array of BS indices [0, 1, 2, ..., 9]
+  std::vector<uint32_t> bsIndices(g_numMmWaveBs);
+  for (uint32_t i = 0; i < g_numMmWaveBs; ++i)
+  {
+    bsIndices[i] = i;
+  }
+
+  // Shuffle using random engine
+  std::shuffle(bsIndices.begin(), bsIndices.end(), g_randomEngine);
+
+  // Turn off first g_numBsToTurnOff BSs from shuffled list
+  for (uint32_t i = 0; i < g_numBsToTurnOff; ++i)
+  {
+    pattern[bsIndices[i]] = false;
+  }
+
+  // Log selected pattern
+  std::cout << "[Random] Selected pattern: ";
+  for (uint32_t bs = 0; bs < g_numMmWaveBs; ++bs)
+  {
+    std::cout << (pattern[bs] ? "1" : "0");
+  }
+  std::cout << " (OFF: ";
+  bool first = true;
+  for (uint32_t i = 0; i < g_numBsToTurnOff; ++i)
+  {
+    if (!first) std::cout << ",";
+    std::cout << bsIndices[i];
+    first = false;
+  }
+  std::cout << ")" << std::endl;
+
+  return pattern;
 }
 
-void
-NotifyConnectionEstablishedEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+/**
+ * Reset epoch statistics for next epoch
+ */
+void ResetEpochStatistics()
 {
-  
-  connected_mmWave[Ue_Imsi_to_nodeID[imsi]] = BaseSt_CellId_to_nodeId[cellid];
-  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]] += 1;
-  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
-            << ": successful connection of UE with IMSI " << imsi << " RNTI " << rnti << std::endl;
-
-  
-}          
-
-
-void
-NotifyHandoverStartEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti,
-                        uint16_t targetCellId)
-{
-  //  uint32_t nodeid = ueimsi_nodeid[imsi];
-  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]]--;
-  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
-            << ": start handover of UE with IMSI " << imsi << " RNTI " << rnti << " to CellId "
-            << targetCellId << std::endl;
+  g_epochThroughput = 0.0;
+  g_epochEnergy = 0.0;
 }
 
-void
-NotifyHandoverEndOkEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+/**
+ * Random Epoch Controller
+ * Called at each epoch boundary to:
+ * 1. Compute metrics from previous epoch
+ * 2. Randomly select new BS on/off pattern
+ * 3. Apply new pattern
+ * 4. Schedule next epoch
+ */
+void RandomEpochController()
 {
-  Tottal_UE_connected[BaseSt_CellId_to_nodeId[cellid]]++;
-  connected_mmWave[Ue_Imsi_to_nodeID[imsi]] = BaseSt_CellId_to_nodeId[cellid];
-  std::cout << Simulator::Now ().GetSeconds () << " " << context << " eNB CellId " << cellid
-            << ": completed handover of UE with IMSI " << imsi << " RNTI " << rnti << std::endl;
+  double now = Simulator::Now().GetSeconds();
+
+  std::cout << "\n========== [Random Epoch " << g_epochCounter << "] t=" << now << "s ==========" << std::endl;
+
+  // Print current BS state
+  std::cout << "[State] Current BS pattern: ";
+  for (uint32_t bs = 0; bs < g_numMmWaveBs; ++bs)
+  {
+    std::cout << (g_bsActive[bs] ? "1" : "0");
+  }
+  std::cout << " (Active BSs: ";
+  uint32_t numActive = 0;
+  for (uint32_t bs = 0; bs < g_numMmWaveBs; ++bs)
+  {
+    if (g_bsActive[bs]) numActive++;
+  }
+  std::cout << numActive << "/" << g_numMmWaveBs << ")" << std::endl;
+
+  // First epoch: skip metrics calculation (no previous measurement)
+  if (g_epochCounter > 0)
+  {
+    std::cout << "[Phase 1] Computing metrics for previous epoch..." << std::endl;
+    ComputeEpochMetrics();
+  }
+  else
+  {
+    std::cout << "[Random] First epoch - skipping metrics calculation" << std::endl;
+  }
+
+  // Select new random pattern
+  std::cout << "[Phase 2] Selecting new random BS pattern..." << std::endl;
+  std::vector<bool> newPattern = SelectRandomBsPattern();
+  g_currentPattern = g_epochCounter;  // Use epoch counter as pattern ID
+
+  // Apply new BS on/off pattern
+  std::cout << "[Phase 3] Applying new BS pattern..." << std::endl;
+  ApplyBsStateVector(newPattern);
+
+  // Reset epoch statistics
+  ResetEpochStatistics();
+
+  // Increment epoch counter
+  g_epochCounter++;
+
+  // Print summary
+  double nextEpochTime = now + g_epochDuration;
+  std::cout << "[Summary] Epoch " << (g_epochCounter-1) << " -> " << g_epochCounter
+            << ", Next epoch at t=" << nextEpochTime << "s" << std::endl;
+  std::cout << "========================================\n" << std::endl;
+
+  // Schedule next epoch
+  Simulator::Schedule(Seconds(g_epochDuration), &RandomEpochController);
 }
 
+//====================================================================================================||
+
+
+//******************************* MAIN FUNCTION ******************************************************||
 
 int
 main (int argc, char *argv[])
@@ -493,14 +818,18 @@ main (int argc, char *argv[])
   std::list<Box>  m_previousBlocks;
 
   // Command line arguments
+  uint32_t runNumber = 1;  // Default run number for random selection paths
+  uint32_t topologySeed = 12345;  // Default topology seed
   CommandLine cmd;
+  cmd.AddValue ("runNumber", "Run number for random selection (different runs = different random patterns)", runNumber);
+  cmd.AddValue ("topologySeed", "Seed for topology generation (BS placement, UE positions, channel)", topologySeed);
   cmd.Parse (argc, argv);
 
   UintegerValue uintegerValue;
   BooleanValue booleanValue;
   StringValue stringValue;
   DoubleValue doubleValue;
-  //EnumValue enumValue;
+
   GlobalValue::GetValueByName ("numBlocks", uintegerValue);
   GlobalValue::GetValueByName ("maxXAxis", doubleValue);
   GlobalValue::GetValueByName ("maxYAxis", doubleValue);
@@ -509,9 +838,9 @@ main (int argc, char *argv[])
   double ueFinalPosition = 110;
 
   // Variables for the RT
-  int windowForTransient = 150; // number of samples for the vector to use in the filter
+  int windowForTransient = 150;
   GlobalValue::GetValueByName ("reportTablePeriodicity", uintegerValue);
-  int ReportTablePeriodicity = (int)uintegerValue.Get (); // in microseconds
+  int ReportTablePeriodicity = (int)uintegerValue.Get ();
   if (ReportTablePeriodicity == 1600)
     {
       windowForTransient = 150;
@@ -553,13 +882,60 @@ main (int argc, char *argv[])
   double ueSpeed = doubleValue.Get ();
 
   double transientDuration = double(vectorTransient) / 1000000;
-  double simTime = transientDuration + ((double)ueFinalPosition - (double)ueInitialPosition) / ueSpeed + 1;
+
+  // Calculate simTime to include desired number of epochs
+  uint32_t desiredEpochs = 500;  // Number of epochs to run
+  double epochTotalDuration = desiredEpochs * g_epochDuration;
+  double simTime = transientDuration + 0.005 + epochTotalDuration + 1.0;  // offset + epochs + buffer
+
+  std::cout << "[SimTime] Transient=" << transientDuration << "s, Epochs=" << desiredEpochs
+            << " x " << g_epochDuration << "s, Total=" << simTime << "s" << std::endl;
 
   NS_LOG_UNCOND ("rlcAmEnabled " << rlcAmEnabled << " bufferSize " << bufferSize << " interPacketInterval " <<
                  interPacketInterval << " x2Latency " << x2Latency << " mmeLatency " << mmeLatency << " mobileSpeed " << ueSpeed);
 
+  // Set random seed for reproducible topology with varied random selection
+  // topologySeed is now set from command line argument (default: 12345)
+
+  // Set topology/channel randomness (ns-3 built-in)
+  ns3::RngSeedManager::SetSeed(topologySeed);
+  ns3::RngSeedManager::SetRun(topologySeed);  // Use same seed for run to fix everything
+
+  // Set random selection randomness (separate from topology)
+  g_randomEngine.seed(runNumber);  // Random uses runNumber for varied selection
+
+  std::cout << "[Random] Topology seed: " << topologySeed << " (fixed topology/channel)" << std::endl;
+  std::cout << "[Random] Selection seed: " << runNumber << " (varied random patterns)" << std::endl;
+
   GlobalValue::GetValueByName ("outPath", stringValue);
-  std::string path = stringValue.Get ();
+  std::string basePath = stringValue.Get ();
+
+  // Get current time and create directory name
+  time_t rawtime;
+  struct tm * timeinfo;
+  char buffer[80];
+  time (&rawtime);
+  timeinfo = localtime (&rawtime);
+  strftime (buffer, 80, "%Y%m%d_%H%M%S", timeinfo);
+  std::string timeStamp (buffer);
+
+  // Create output directory path with timestamp
+  std::string resultsDir = basePath + "results/";
+  std::string path = resultsDir + timeStamp + "/";
+
+  // Create results directory if it doesn't exist
+  struct stat st = {0};
+  if (stat(resultsDir.c_str(), &st) == -1) {
+    mkdir(resultsDir.c_str(), 0755);
+    std::cout << "Created results directory: " << resultsDir << std::endl;
+  }
+
+  // Create timestamped subdirectory
+  if (stat(path.c_str(), &st) == -1) {
+    mkdir(path.c_str(), 0755);
+    std::cout << "Created output directory: " << path << std::endl;
+  }
+
   std::string mmWaveOutName = "MmWaveSwitchStats";
   std::string lteOutName = "LteSwitchStats";
   std::string dlRlcOutName = "DlRlcStats";
@@ -579,16 +955,57 @@ main (int argc, char *argv[])
   std::string extension = ".txt";
   std::string version;
   version = "mc";
-  Config::SetDefault ("ns3::MmWaveUeMac::UpdateUeSinrEstimatePeriod", DoubleValue (0));
 
-  //get current time
-  time_t rawtime;
-  struct tm * timeinfo;
-  char buffer[80];
-  time (&rawtime);
-  timeinfo = localtime (&rawtime);
-  strftime (buffer,80,"%d_%m_%Y_%I_%M_%S",timeinfo);
-  std::string time_str (buffer);
+  // Initialize energy log file paths
+  g_ueEnergyLogPath = path + "log_file_ue_random_epoch_energy_consumption" + extension;
+  g_bsEnergyLogPath = path + "log_file_bs_random_epoch_energy_consumption" + extension;
+  g_randomLogPath = path + "log_file_random_epoch_decisions" + extension;
+
+  // Initialize random log file
+  std::ofstream randomLogInit;
+  randomLogInit.open(g_randomLogPath.c_str(), std::ios::out | std::ios::trunc);
+  randomLogInit << "Time,Epoch,Pattern,Throughput_bps,Energy_J,Efficiency" << std::endl;
+  randomLogInit.close();
+
+  // Configure trace file output paths
+  Config::SetDefault ("ns3::MmWaveBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (path + dlRlcOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (path + ulRlcOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsCalculator::DlPdcpOutputFilename",
+                      StringValue (path + dlPdcpOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsCalculator::UlPdcpOutputFilename",
+                      StringValue (path + ulPdcpOutName + extension));
+  Config::SetDefault ("ns3::McStatsCalculator::LteOutputFilename",
+                      StringValue (path + lteOutName + extension));
+  Config::SetDefault ("ns3::McStatsCalculator::MmWaveOutputFilename",
+                      StringValue (path + mmWaveOutName + extension));
+  Config::SetDefault ("ns3::McStatsCalculator::CellIdInTimeOutputFilename",
+                      StringValue (path + cellIdInTimeOutName + extension));
+  Config::SetDefault ("ns3::MmWavePhyTrace::OutputFilename",
+                      StringValue (path + "RxPacketTrace" + extension));
+  Config::SetDefault ("ns3::MmWavePhyTrace::UlPhyTransmissionFilename",
+                      StringValue (path + "UlPhyTransmissionTrace" + extension));
+  Config::SetDefault ("ns3::MmWavePhyTrace::DlPhyTransmissionFilename",
+                      StringValue (path + "DlPhyTransmissionTrace" + extension));
+  Config::SetDefault ("ns3::MmWaveMacTrace::SchedInfoOutputFilename",
+                      StringValue (path + "EnbSchedAllocTraces" + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::EnbHandoverStartOutputFilename",
+                      StringValue (path + enbHandoverStartOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::EnbHandoverEndOutputFilename",
+                      StringValue (path + enbHandoverEndOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::MmWaveSinrOutputFilename",
+                      StringValue (path + mmWaveSinrOutputFilename + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::UeHandoverStartOutputFilename",
+                      StringValue (path + ueHandoverStartOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::UeHandoverEndOutputFilename",
+                      StringValue (path + ueHandoverEndOutName + extension));
+  Config::SetDefault ("ns3::MmWaveBearerStatsConnector::CellIdStatsHandoverOutputFilename",
+                      StringValue (path + cellIdInTimeHandoverOutName + extension));
+  Config::SetDefault ("ns3::CoreNetworkStatsCalculator::X2FileName",
+                      StringValue (path + x2statOutputFilename + extension));
+
+  Config::SetDefault ("ns3::MmWaveUeMac::UpdateUeSinrEstimatePeriod", DoubleValue (0));
 
   Config::SetDefault ("ns3::MmWaveHelper::RlcAmEnabled", BooleanValue (rlcAmEnabled));
   Config::SetDefault ("ns3::MmWaveHelper::HarqEnabled", BooleanValue (harqEnabled));
@@ -634,10 +1051,7 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::MmWaveEnbPhy::UpdateSinrEstimatePeriod", IntegerValue (ReportTablePeriodicity));
   Config::SetDefault ("ns3::MmWaveEnbPhy::Transient", IntegerValue (vectorTransient));
   Config::SetDefault ("ns3::MmWaveEnbPhy::NoiseAndFilter", BooleanValue (noiseAndFilter));
-  
-  // set the type of RRC to use, i.e., ideal or real
-  // by setting the following two attributes to true, the simulation will use 
-  // the ideal paradigm, meaning no packets are sent. in fact, only the callbacks are triggered
+
   Config::SetDefault ("ns3::MmWaveHelper::UseIdealRrc", BooleanValue(true));
 
   GlobalValue::GetValueByName ("lteUplink", booleanValue);
@@ -647,18 +1061,15 @@ main (int argc, char *argv[])
   std::cout << "Lte uplink " << lteUplink << "\n";
 
   // settings for the 3GPP the channel
-  Config::SetDefault ("ns3::ThreeGppChannelModel::UpdatePeriod", TimeValue (MilliSeconds (100))); // interval after which the channel for a moving user is updated,
-  Config::SetDefault ("ns3::ThreeGppChannelModel::Blockage", BooleanValue (true)); // use blockage or not
-  Config::SetDefault ("ns3::ThreeGppChannelModel::PortraitMode", BooleanValue (true)); // use blockage model with UT in portrait mode
-  Config::SetDefault ("ns3::ThreeGppChannelModel::NumNonselfBlocking", IntegerValue (4)); // number of non-self blocking obstacles
-  
-  // by default, isotropic antennas are used. To use the 3GPP radiation pattern instead, use the <ThreeGppAntennaArrayModel>
-  // beware: proper configuration of the bearing and downtilt angles is needed
-  Config::SetDefault ("ns3::PhasedArrayModel::AntennaElement", PointerValue (CreateObject<IsotropicAntennaModel> ())); 
+  Config::SetDefault ("ns3::ThreeGppChannelModel::UpdatePeriod", TimeValue (MilliSeconds (100)));
+  Config::SetDefault ("ns3::ThreeGppChannelModel::Blockage", BooleanValue (true));
+  Config::SetDefault ("ns3::ThreeGppChannelModel::PortraitMode", BooleanValue (true));
+  Config::SetDefault ("ns3::ThreeGppChannelModel::NumNonselfBlocking", IntegerValue (4));
+
+  Config::SetDefault ("ns3::PhasedArrayModel::AntennaElement", PointerValue (CreateObject<IsotropicAntennaModel> ()));
 
   Ptr<MmWaveHelper> mmwaveHelper = CreateObject<MmWaveHelper> ();
   mmwaveHelper->SetPathlossModelType ("ns3::ThreeGppUmiStreetCanyonPropagationLossModel");
-  // mmwaveHelper->SetChannelConditionModelType ("ns3::BuildingsChannelConditionModel");
 
   Ptr<MmWavePointToPointEpcHelper> epcHelper = CreateObject<MmWavePointToPointEpcHelper> ();
   mmwaveHelper->SetEpcHelper (epcHelper);
@@ -668,7 +1079,6 @@ main (int argc, char *argv[])
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
 
-  // parse again so you can override default values from the command line
   cmd.Parse (argc, argv);
 
   // Get SGW/PGW and create a single RemoteHost
@@ -679,7 +1089,7 @@ main (int argc, char *argv[])
   InternetStackHelper internet;
   internet.Install (remoteHostContainer);
 
-  // Create the Internet by connecting remoteHost to pgw. Setup routing too
+  // Create the Internet by connecting remoteHost to pgw
   PointToPointHelper p2ph;
   p2ph.SetDeviceAttribute ("DataRate", DataRateValue (DataRate ("100Gb/s")));
   p2ph.SetDeviceAttribute ("Mtu", UintegerValue (2500));
@@ -688,7 +1098,6 @@ main (int argc, char *argv[])
   Ipv4AddressHelper ipv4h;
   ipv4h.SetBase ("1.0.0.0", "255.0.0.0");
   Ipv4InterfaceContainer internetIpIfaces = ipv4h.Assign (internetDevices);
-  // interface 0 is localhost, 1 is the p2p device
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
   Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
@@ -708,48 +1117,19 @@ main (int argc, char *argv[])
   allEnbNodes.Add (lteEnbNodes);
   allEnbNodes.Add (mmWaveEnbNodes);
 
+  // Set global variable for number of mmWave BSs
+  g_numMmWaveBs = num_of_mmWaveEnb;
+
   // Positions
-  // Vector mmw1Position = Vector (50, 70, 3);
-  // Vector mmw2Position = Vector (150, 70, 3);
-  //*********defining position for all 10 ******************||
   int p[num_of_mmWaveEnb][2] = {};
-  deployEnb(p,num_of_mmWaveEnb);
+  deployEnb(p, num_of_mmWaveEnb, topologySeed);  // Use same seed for BS placement
   double gNbHeight = 10;
 
   std::vector<Ptr<Building> > buildingVector;
 
-
-  // for (uint32_t buildingIndex = 0; buildingIndex < numBlocks; buildingIndex++)
-  //   {
-  //     Ptr < Building > building;
-  //     building = Create<Building> ();
-  //     /* returns a vecotr where:
-  //     * position [0]: coordinates for x min
-  //     * position [1]: coordinates for x max
-  //     * position [2]: coordinates for y min
-  //     * position [3]: coordinates for y max
-  //     */
-  //     std::pair<Box, std::list<Box> > pairBuildings = GenerateBuildingBounds (maxXAxis, maxYAxis, maxBuildingSize, m_previousBlocks);
-  //     m_previousBlocks = std::get<1> (pairBuildings);
-  //     Box box = std::get<0> (pairBuildings);
-  //     Ptr<UniformRandomVariable> randomBuildingZ = CreateObject<UniformRandomVariable> ();
-  //     randomBuildingZ->SetAttribute ("Min",DoubleValue (1.6));
-  //     randomBuildingZ->SetAttribute ("Max",DoubleValue (40));
-  //     double buildingHeight = randomBuildingZ->GetValue ();
-
-  //     building->SetBoundaries (Box (box.xMin, box.xMax,
-  //                                   box.yMin,  box.yMax,
-  //                                   0.0, buildingHeight));
-  //     buildingVector.push_back (building);
-  //   }
-
-
   // Install Mobility Model
   Ptr<ListPositionAllocator> enbPositionAlloc = CreateObject<ListPositionAllocator> ();
-  //enbPositionAlloc->Add (Vector ((double)mmWaveDist/2 + streetWidth, mmw1Dist + 2*streetWidth, mmWaveZ));
-  enbPositionAlloc->Add (Vector (500,500,10)); // LTE BS, out of area where buildings are deployed
-  // enbPositionAlloc->Add (mmw1Position);
-  // enbPositionAlloc->Add (mmw2Position);
+  enbPositionAlloc->Add (Vector (500,500,10)); // LTE BS
   for(int i = 0; i < num_of_mmWaveEnb; i++)
   {
       enbPositionAlloc->Add (Vector (p[i][0],p[i][1],gNbHeight));
@@ -758,12 +1138,13 @@ main (int argc, char *argv[])
   enbmobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   enbmobility.SetPositionAllocator (enbPositionAlloc);
   enbmobility.Install (allEnbNodes);
-  // BuildingsHelper::Install (allEnbNodes);
 
   MobilityHelper uemobility;
   Ptr<ListPositionAllocator> uePositionAlloc = CreateObject<ListPositionAllocator> ();
-  //uePositionAlloc->Add (Vector (ueInitialPosition, -5, 0));
-  // uePositionAlloc->Add (Vector (ueInitialPosition, -5, 1.6));
+
+  // Use fixed seed for reproducible UE placement
+  srand(topologySeed);
+
   double x_random, y_random;
   for(uint32_t i = 0; i < ueNodes.GetN(); i ++)
     {
@@ -771,17 +1152,11 @@ main (int argc, char *argv[])
       y_random = (rand() % 850) + 10;
       uePositionAlloc->Add (Vector (x_random, y_random, 1.5));
     }
-  // uemobility.SetMobilityModel ("ns3::ConstantVelocityMobilityModel");
   uemobility.SetMobilityModel("ns3::RandomWalk2dMobilityModel",
       "Bounds", RectangleValue (Rectangle (0, 1000, 0, 1000)),
       "Speed", StringValue("ns3::UniformRandomVariable[Min=" + std::to_string(5) + "|Max=" + std::to_string(30) + "]"));
   uemobility.SetPositionAllocator (uePositionAlloc);
   uemobility.Install (ueNodes);
-  // BuildingsHelper::Install (ueNodes);
-
-  //ueNodes.Get (0)->GetObject<MobilityModel> ()->SetPosition (Vector (ueInitialPosition, -5, 0));
-  // ueNodes.Get (0)->GetObject<MobilityModel> ()->SetPosition (Vector (ueInitialPosition, -5, 1.6));
-  // ueNodes.Get (0)->GetObject<ConstantVelocityMobilityModel> ()->SetVelocity (Vector (0, 0, 0)); // commented beacuse not setting velocity
 
   // Install mmWave, lte, mc Devices to the nodes
   NetDeviceContainer lteEnbDevs = mmwaveHelper->InstallLteEnbDevice (lteEnbNodes);
@@ -793,11 +1168,10 @@ main (int argc, char *argv[])
   internet.Install (ueNodes);
   Ipv4InterfaceContainer ueIpIface;
   ueIpIface = epcHelper->AssignUeIpv4Address (NetDeviceContainer (mcUeDevs));
-  // Assign IP address to UEs, and install applications
+
   for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
-      // Set the default gateway for the UE
       Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
@@ -808,70 +1182,84 @@ main (int argc, char *argv[])
   // Manual attachment
   mmwaveHelper->AttachToClosestEnb (mcUeDevs, mmWaveEnbDevs, lteEnbDevs);
 
-   //populating Base station cellID to node id map and Tottal UE connected to BS ..
+  // Populate Base station cellID to node id map
   for(uint32_t i = 0 ; i < mmWaveEnbNodes.GetN() ; i++)
   {
     Ptr<MmWaveEnbNetDevice> mmdev = mmWaveEnbNodes.Get(i)->GetDevice (0)->GetObject <MmWaveEnbNetDevice> ();
     BaseSt_CellId_to_nodeId[mmdev->GetCellId()] = i;
-    Tottal_UE_connected[i] = 0; 
-    std::cout<<"mmWave Base Station node ID = "<<i<<" cell ID = "<<mmdev->GetCellId()<<std::endl;
+    Tottal_UE_connected[i] = 0;
+    std::cout << "mmWave Base Station node ID = " << i << " cell ID = " << mmdev->GetCellId() << std::endl;
   }
-  //Populating UE_Imsi_to_nodeID.. and connected mmWave Base station ..
+
+  // Populate UE_Imsi_to_nodeID
   for(uint32_t i = 0 ; i < ueNodes.GetN() ; i++)
   {
     Ptr<McUeNetDevice> mcuedev = ueNodes.Get(i)->GetDevice (0)->GetObject <McUeNetDevice> ();
-    std::cout<<"IMSI of UE node id = "<< i << " IMSI = "<< mcuedev->GetImsi();
+    std::cout << "IMSI of UE node id = " << i << " IMSI = " << mcuedev->GetImsi();
     Ue_Imsi_to_nodeID[mcuedev->GetImsi()] = i;
     connected_mmWave[i] = -1;
-    std::cout<<std::endl;
+    std::cout << std::endl;
   }
 
- // make base station to go to sleep
-  for(uint32_t i = 0; i < mmWaveEnbNodes.GetN(); i++)
+  // ==================== Initialize Random Epoch Controller ====================
+
+  std::cout << "\n========== Initializing Random Epoch Controller ==========" << std::endl;
+
+  // Initialize BS PHY pointer vectors
+  g_bsDlPhy.resize(mmWaveEnbNodes.GetN());
+  g_bsUlPhy.resize(mmWaveEnbNodes.GetN());
+  g_bsActive.resize(mmWaveEnbNodes.GetN(), true);  // Start with all BSs active
+
+  for (uint32_t i = 0; i < mmWaveEnbNodes.GetN(); ++i)
   {
-    Ptr<MmWaveEnbPhy> enbPhy = mmWaveEnbNodes.Get(i)->GetDevice(0)->GetObject<MmWaveEnbNetDevice> ()->GetPhy ();
-    Ptr<MmWaveEnbNetDevice> mmdev = DynamicCast<MmWaveEnbNetDevice> (mmWaveEnbNodes.Get(i)->GetDevice(0));
-    // uint16_t cell_id = mmdev->GetCellId();
-    Ptr<MmWaveSpectrumPhy> enbdl= enbPhy->GetDlSpectrumPhy ();
-    Ptr<MmWaveSpectrumPhy> enbul= enbPhy->GetUlSpectrumPhy ();
-    double tt = rand()%((int)simTime);
-    // cout<<"Base station times "<<tt<<"\n";
-    Simulator::Schedule(Seconds(tt+1), &MakeBaseStationSleep, enbdl, enbul, true,i);
-    double delta = 2;
-    Simulator::Schedule(Seconds(std::min((double)simTime,tt+1+delta)), &MakeBaseStationSleep, enbdl, enbul, false,i);
+    Ptr<MmWaveEnbPhy> enbPhy = mmWaveEnbNodes.Get(i)->GetDevice(0)
+                                ->GetObject<MmWaveEnbNetDevice>()->GetPhy();
+    g_bsDlPhy[i] = enbPhy->GetDlSpectrumPhy();
+    g_bsUlPhy[i] = enbPhy->GetUlSpectrumPhy();
   }
+  std::cout << "BS PHY pointers initialized for " << mmWaveEnbNodes.GetN() << " BSs" << std::endl;
+
+  // Set first epoch time (with timing offset to avoid PHY slot boundary)
+  g_firstEpochTime = transientDuration + 0.005;
+
+  std::cout << "First epoch scheduled at t=" << g_firstEpochTime << "s (offset=5ms)" << std::endl;
+  std::cout << "Epoch duration: " << g_epochDuration << "s" << std::endl;
+  std::cout << "Random selection: " << g_numBsToTurnOff << " BSs turned off per epoch" << std::endl;
+  std::cout << "================================================\n" << std::endl;
+
+  // =======================================================================
 
   // Installing Energy Source
   BasicEnergySourceHelper basicSourceHelper;
   basicSourceHelper.Set("BasicEnergySourceInitialEnergyJ", DoubleValue(100000000000000.0));
   basicSourceHelper.Set("BasicEnergySupplyVoltageV", DoubleValue(5.0));
-  // basicSourceHelper.Set ("BasicEnergySourceInitialEnergyJ", DoubleValue (1000000));
-  // basicSourceHelper.Set ("BasicEnergySupplyVoltageV", DoubleValue (5.0));
-  // Install Energy Source
+
   EnergySourceContainer sources = basicSourceHelper.Install (ueNodes);
   EnergySourceContainer Enb_sources = basicSourceHelper.Install (mmWaveEnbNodes);
-  
-  // mmwave_phy = mmWaveEnbNodes.Get(0)->GetDevice(0)->GetObject<MmWaveEnbNetDevice>()->GetPhy();
 
   MmWaveRadioEnergyModelHelper nrEnergyHelper;
   MmWaveRadioEnergyModelEnbHelper enbEnergyHelper;
   DeviceEnergyModelContainer deviceEnergyModel = nrEnergyHelper.Install (mcUeDevs, sources);
   DeviceEnergyModelContainer bsEnergyModel = enbEnergyHelper.Install (mmWaveEnbDevs, Enb_sources);
+
+  // Connect UE energy model callbacks
+  for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
+  {
+    deviceEnergyModel.Get(u)->TraceConnectWithoutContext ("TotalEnergyConsumption",
+                                                          MakeBoundCallback (&EnergyConsumptionUpdate, u));
+  }
+
+  // Connect BS energy model callbacks
   for (uint32_t u = 0; u < mmWaveEnbNodes.GetN (); ++u)
   {
-    // Install Energy Source
-    Ptr<MmWaveEnbNetDevice> mmdev = DynamicCast<MmWaveEnbNetDevice> (mmWaveEnbNodes.Get(u)->GetDevice(0));
-    //check here
-    deviceEnergyModel.Get(u)->TraceConnectWithoutContext ("TotalEnergyConsumption", MakeBoundCallback (&EnergyConsumptionUpdate, u));
-    bsEnergyModel.Get(u)->TraceConnectWithoutContext ("TotalEnergyConsumption", MakeBoundCallback (&EnergyConsumptionUpdateBS, u)); 
+    bsEnergyModel.Get(u)->TraceConnectWithoutContext ("TotalEnergyConsumption",
+                                                       MakeBoundCallback (&EnergyConsumptionUpdateBS, u));
   }
-  // deviceEnergyModel.Get(0)->TraceConnectWithoutContext ("TotalEnergyConsumption", MakeCallback (&EnergyConsumptionUpdate));
-  // bsEnergyModel.Get(0)->TraceConnectWithoutContext ("TotalEnergyConsumption", MakeCallback (&EnergyConsumptionUpdateBS));
+
   // Install and start applications on UEs and remote host
   uint16_t dlPort = 1234;
   uint16_t ulPort = 2000;
   ApplicationContainer clientApps;
-  ApplicationContainer serverApps;
   bool dl = 1;
   bool ul = 0;
 
@@ -881,22 +1269,19 @@ main (int argc, char *argv[])
         {
           UdpServerHelper dlPacketSinkHelper (dlPort);
           dlPacketSinkHelper.SetAttribute ("PacketWindowSize", UintegerValue (256));
-          serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
-
-          // Simulator::Schedule(MilliSeconds(20), &PrintLostUdpPackets, DynamicCast<UdpServer>(serverApps.Get(serverApps.GetN()-1)), lostFilename);
+          g_serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);
           dlClient.SetAttribute ("Interval", TimeValue (MicroSeconds (interPacketInterval)));
           dlClient.SetAttribute ("MaxPackets", UintegerValue (0xFFFFFFFF));
           clientApps.Add (dlClient.Install (remoteHost));
-
         }
       if (ul)
         {
           ++ulPort;
           PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
           ulPacketSinkHelper.SetAttribute ("PacketWindowSize", UintegerValue (256));
-          serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
+          g_serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
           UdpClientHelper ulClient (remoteHostAddr, ulPort);
           ulClient.SetAttribute ("Interval", TimeValue (MicroSeconds (interPacketInterval)));
           ulClient.SetAttribute ("MaxPackets", UintegerValue (0xFFFFFFFF));
@@ -904,16 +1289,16 @@ main (int argc, char *argv[])
         }
     }
 
+  // Initialize throughput tracking
+  g_lastReceivedBytes.resize(g_serverApps.GetN(), 0);
+
   // Start applications
   NS_LOG_UNCOND ("transientDuration " << transientDuration << " simTime " << simTime);
-  serverApps.Start (Seconds (transientDuration));
+  g_serverApps.Start (Seconds (transientDuration));
   clientApps.Start (Seconds (transientDuration));
   clientApps.Stop (Seconds (simTime - 1));
 
-  // Simulator::Schedule (Seconds (transientDuration), &ChangeSpeed, ueNodes.Get (0), Vector (ueSpeed, 0, 0)); // start UE movement after Seconds(0.5)
-  // Simulator::Schedule (Seconds (simTime - 1), &ChangeSpeed, ueNodes.Get (0), Vector (0, 0, 0)); // start UE movement after Seconds(0.5)
-  
-
+  // Connect RRC callbacks
   Config::Connect ("/NodeList/*/DeviceList/*/LteEnbRrc/ConnectionEstablished",
                    MakeCallback (&NotifyConnectionEstablishedEnb));
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
@@ -927,16 +1312,18 @@ main (int argc, char *argv[])
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/HandoverEndOk",
                    MakeCallback (&NotifyHandoverEndOkUe));
 
-
   double numPrints = 0;
   for (int i = 0; i < numPrints; i++)
     {
       Simulator::Schedule (Seconds (i * simTime / numPrints), &PrintPosition, ueNodes.Get (0));
     }
 
-  mmwaveHelper->EnableTraces ();
+  // Schedule first epoch
+  Simulator::Schedule(Seconds(g_firstEpochTime), &RandomEpochController);
 
-  // set to true if you want to print the map of buildings, ues and enbs
+  //mmwaveHelper->EnableTraces ();
+
+  // Run simulation
   bool print = false;
   if (print)
     {

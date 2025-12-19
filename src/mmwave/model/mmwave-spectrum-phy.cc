@@ -248,6 +248,7 @@ MmWaveSpectrumPhy::ChangeState (State newState)
   if (m_sleepEnabled)
   {
     m_state = IDLE;
+    m_intState = 0;  // Set to DeepSleep state (0) for energy model
   }
   else
   {
